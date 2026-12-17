@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="uiuxGrad" x1="8" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2997FF" />
+      <stop offset="100%" stop-color="#007AFF" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#uiuxGrad)" />
+  <rect x="14" y="16" width="16" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.96" />
+  <rect x="34" y="16" width="16" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.58" />
+  <rect x="14" y="34" width="16" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.58" />
+  <rect x="34" y="34" width="16" height="14" rx="4" fill="#FFFFFF" fill-opacity="0.96" />
+</svg>

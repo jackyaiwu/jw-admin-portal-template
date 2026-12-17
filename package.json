@@ -1,0 +1,56 @@
+{
+  "name": "@jackyaiwu/admin-portal",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Opinionated React 19 + Tailwind CSS v4 UI/UX component library and AppShell",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jackyaiwu/jw-admin-portal-template.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist-lib"
+  ],
+  "main": "./dist-lib/index.js",
+  "module": "./dist-lib/index.js",
+  "types": "./dist-lib/lib.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-lib/lib.d.ts",
+      "import": "./dist-lib/index.js"
+    },
+    "./theme.css": "./dist-lib/theme.css"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "build:lib": "tsc -b && vite build --config vite.lib.config.ts",
+    "prepublishOnly": "npm run build:lib",
+    "lint": "tsc -b --noEmit",
+    "preview": "vite preview"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router": "^7.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.0.8",
+    "@types/react": "^19.0.12",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "postcss": "^8.5.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router": "^7.1.5",
+    "tailwindcss": "^4.0.8",
+    "typescript": "~5.7.2",
+    "vite": "^6.1.0",
+    "vite-plugin-dts": "^5.1.2"
+  }
+}

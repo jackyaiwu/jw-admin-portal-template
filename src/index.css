@@ -1,0 +1,548 @@
+@import "tailwindcss";
+
+@theme {
+  /*
+   * 1. Fixed Font-Family Standard (Apple Native SF Pro + PingFang SC Stack)
+   * Zero external network font blocking; native Retina rendering across macOS/iOS/Windows.
+   */
+  --font-*: initial;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Microsoft YaHei",
+    system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", monospace;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+
+  /*
+   * 2. Fixed Role-Based Typography Scale (Zero Arbitrary px / Fractional Sizes)
+   * Aligned with Apple HIG scale + unitless line-heights + optical Display tracking.
+   * Minimum readable floor locked at 0.75rem (12px).
+   */
+  --text-*: initial;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.5;
+  --text-body: 0.875rem;
+  --text-body--line-height: 1.55;
+  --text-title-card: 0.9375rem;
+  --text-title-card--line-height: 1.4;
+  --text-title-card--letter-spacing: -0.008em;
+  --text-title-section: 1.0625rem;
+  --text-title-section--line-height: 1.35;
+  --text-title-section--letter-spacing: -0.012em;
+  --text-title-page: 1.375rem;
+  --text-title-page--line-height: 1.28;
+  --text-title-page--letter-spacing: -0.016em;
+  --text-display: 1.75rem;
+  --text-display--line-height: 1.22;
+  --text-display--letter-spacing: -0.022em;
+
+  /*
+   * 3. Fixed Role-Based Color Standard (Apple Silver-White Neutral + #007AFF Digital Sky Blue)
+   * Disables all default Tailwind palettes and 25..950 shade ladders.
+   */
+  --color-*: initial;
+  --color-current: currentColor;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+
+  /* Surfaces (苹果标志性纯银白无偏色三层表面) */
+  --color-canvas: #f5f5f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f2f7;
+  --color-surface-emphasis: #e5e5ea;
+
+  /* Typography & Ink (苹果官方无偏色曜石炭灰层级) */
+  --color-ink: #1d1d1f;
+  --color-ink-secondary: #424245;
+  --color-ink-muted: #6e6e73;
+  --color-ink-placeholder: #8e8e93;
+
+  /* Borders & Backdrop Overlay (苹果 1px 精细银灰线与轻透毛玻璃遮罩) */
+  --color-line-subtle: #f2f2f7;
+  --color-line: #e5e5ea;
+  --color-line-strong: #d1d1d6;
+  --color-overlay: rgba(29, 29, 31, 0.22);
+
+  /* Single Brand Accent (iOS / Figma 数码亮天蓝 #007AFF，零紫零灰浊，主按钮固定配 font-semibold 白字) */
+  --color-brand: #007aff;
+  --color-brand-hover: #0066db;
+  --color-brand-soft: #ebf5ff;
+  --color-brand-soft-hover: #d9ecff;
+  --color-brand-border: #bfe0ff;
+  --color-brand-focus: #66b2ff;
+  --color-brand-ink: #0062cc;
+
+  /* Status Feedback: Success */
+  --color-success: #24b84b;
+  --color-success-soft: #eafbf0;
+  --color-success-soft-hover: #d5f6e1;
+  --color-success-border: #b8f0cc;
+  --color-success-ink: #007a37;
+
+  /* Status Feedback: Warning */
+  --color-warning: #ff9500;
+  --color-warning-soft: #fff8eb;
+  --color-warning-soft-hover: #ffefc7;
+  --color-warning-border: #fde2a8;
+  --color-warning-ink: #ad5700;
+
+  /* Status Feedback: Danger / Error */
+  --color-danger: #e01e2b;
+  --color-danger-hover: #c41622;
+  --color-danger-soft: #fff1f2;
+  --color-danger-soft-hover: #ffe1e4;
+  --color-danger-border: #ffd1d6;
+  --color-danger-ink: #c41422;
+
+  --shadow-theme-xs: 0px 1px 2px 0px rgba(29, 29, 31, 0.04);
+  --shadow-theme-md: 0px 4px 10px -2px rgba(29, 29, 31, 0.06),
+    0px 2px 4px -2px rgba(29, 29, 31, 0.03);
+  --shadow-theme-lg: 0px 12px 20px -4px rgba(29, 29, 31, 0.06),
+    0px 4px 6px -2px rgba(29, 29, 31, 0.03);
+  --shadow-theme-xl: 0px 20px 28px -6px rgba(29, 29, 31, 0.08),
+    0px 8px 10px -4px rgba(29, 29, 31, 0.03);
+}
+
+:root {
+  color-scheme: light;
+  accent-color: var(--color-brand);
+}
+
+@layer base {
+  ::selection {
+    background-color: var(--color-brand-soft-hover);
+    color: var(--color-brand-ink);
+  }
+
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-line, currentColor);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid ButtonText;
+      outline-offset: 2px;
+    }
+  }
+
+  body {
+    @apply relative font-normal font-sans text-body bg-canvas text-ink antialiased;
+    text-align: start;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  b,
+  strong {
+    font-weight: 600;
+  }
+
+  p {
+    text-wrap: pretty;
+    overflow-wrap: break-word;
+  }
+
+  /* Prevent background page scroll chaining when a modal <dialog> is open */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+}
+
+/* Native <progress> indeterminate loading spinner */
+@property --arc-start {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --arc-end {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --progress-dash-animation {
+  syntax: "*";
+  inherits: false;
+  initial-value: , progress-dash 3s ease-in-out infinite;
+}
+
+@keyframes progress-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes progress-dash {
+  from {
+    --arc-start: 0deg;
+    --arc-end: 3deg;
+  }
+  50% {
+    --arc-start: 100deg;
+    --arc-end: 358deg;
+  }
+  to {
+    --arc-start: 360deg;
+    --arc-end: 363deg;
+  }
+}
+
+progress.loading-spinner:indeterminate::-webkit-progress-bar,
+progress.loading-spinner:indeterminate::-webkit-progress-value {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate::-moz-progress-bar {
+  display: none;
+  background: none;
+}
+
+progress.loading-spinner:indeterminate {
+  --_from: calc(90deg + var(--arc-start, 0deg));
+  --_to: calc(90deg + var(--arc-end, 158deg));
+  --size: 2rem;
+  --thickness: 3px;
+  --spinner-color: var(--color-brand);
+  --track-color: color-mix(in oklab, var(--color-brand-border) 65%, transparent);
+  --spinner-duration: 1.25s;
+  --_used-spinner-duration: var(--spinner-duration);
+
+  display: inline-block;
+  vertical-align: middle;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  appearance: none;
+  border: 0;
+  background: conic-gradient(
+      from var(--_from),
+      var(--spinner-color) calc(var(--_to) - var(--_from)),
+      transparent 0
+    )
+    var(--track-color);
+  animation:
+    progress-spin var(--_used-spinner-duration) linear infinite
+    var(--progress-dash-animation, );
+}
+
+@supports (background-clip: border-area) {
+  progress.loading-spinner:indeterminate {
+    background-clip: border-area;
+    border: var(--thickness) solid transparent;
+    background-origin: border-box;
+  }
+}
+
+@supports not (background-clip: border-area) {
+  progress.loading-spinner:indeterminate {
+    --_clip-boundary: calc(100% - var(--thickness));
+    mask-image: radial-gradient(
+      farthest-side,
+      transparent var(--_clip-boundary),
+      black var(--_clip-boundary)
+    );
+    border: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  progress.loading-spinner:indeterminate {
+    forced-color-adjust: none;
+    --spinner-color: CanvasText;
+    --track-color: Canvas;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  progress.loading-spinner:indeterminate {
+    --_used-spinner-duration: 6s;
+    --progress-dash-animation: ;
+    --arc-end: 158deg;
+  }
+}
+
+/* Auto-sizing textarea progressive enhancement */
+.textarea-auto-resize {
+  field-sizing: content;
+  height: auto;
+  width: 100%;
+}
+
+@utility form-picker-control {
+  @apply min-h-9 w-full min-w-0 rounded-lg border border-line-strong bg-surface py-1.5 ps-3 pe-9 font-normal text-body leading-snug text-ink shadow-theme-xs;
+  @apply focus:border-brand-focus focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-invalid:border-danger;
+  @apply disabled:cursor-not-allowed disabled:border-line disabled:bg-canvas disabled:text-ink-muted disabled:opacity-75 pointer-coarse:min-h-11;
+}
+
+.form-picker-chevron {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0.875rem;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 0.09375rem 0.09375rem 0;
+  color: var(--color-ink-muted);
+  transform: translateY(-75%) rotate(45deg);
+  pointer-events: none;
+}
+
+:is(.form-select:open + .form-picker-chevron, button[aria-expanded="true"] > .form-picker-chevron) {
+  transform: translateY(-25%) rotate(225deg);
+}
+
+/* Keep the operating-system picker on touch devices and older browsers. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  @media (pointer: fine) and (forced-colors: none) {
+    .form-select,
+    .form-select::picker(select) {
+      appearance: base-select;
+    }
+
+    .form-select::picker(select) {
+      margin-block: 0.25rem;
+      padding: 0.25rem;
+      border: 1px solid var(--color-line);
+      border-radius: 0.5rem;
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-theme-md);
+    }
+
+    .form-select::picker-icon {
+      display: none;
+    }
+
+    .form-select option {
+      min-block-size: 2.25rem;
+      padding: 0.375rem 0.75rem;
+      border: 1px solid transparent;
+      border-radius: 0.375rem;
+    }
+
+    .form-select option:checked {
+      border-color: var(--color-brand-border);
+      background-color: var(--color-brand-soft);
+      color: var(--color-brand-ink);
+    }
+
+    .form-select option:not(:checked, :disabled):is(:hover, :focus-visible) {
+      background-color: var(--color-surface-muted);
+    }
+  }
+}
+
+.form-multiselect-panel:not([popover]) {
+  margin-block-start: 0.25rem;
+}
+
+@supports (position-area: block-end) {
+  .form-multiselect-panel[popover] {
+    inset: auto;
+    margin: 0.25rem 0;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    inline-size: anchor-size(width);
+    max-inline-size: calc(100vw - 1.75rem);
+    max-block-size: min(16rem, 50dvh);
+  }
+}
+
+/* Accent color uses the native control whenever the browser supports it. */
+@supports not (accent-color: auto) {
+  @media (forced-colors: none) {
+    .form-choice-input {
+      appearance: none;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--color-ink-muted);
+      border-radius: 0.25rem;
+      background-color: var(--color-surface);
+      color: var(--color-brand-ink);
+    }
+
+    .form-choice-input[type="radio"] {
+      border-radius: 50%;
+    }
+
+    .form-choice-input:checked,
+    .form-choice-input[type="checkbox"]:indeterminate {
+      border-color: var(--color-brand-ink);
+      background-color: var(--color-brand-soft);
+    }
+
+    .form-choice-input[type="radio"]:checked::before {
+      content: "";
+      inline-size: 0.5rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background-color: currentColor;
+    }
+
+    .form-choice-input[type="checkbox"]:checked::before {
+      content: "";
+      inline-size: 0.32rem;
+      block-size: 0.57rem;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      rotate: 45deg;
+    }
+
+    .form-choice-input[type="checkbox"]:indeterminate::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 2px;
+      border: 0;
+      background-color: currentColor;
+      rotate: none;
+    }
+  }
+}
+
+.form-switch {
+  appearance: none;
+  display: inline-grid;
+  align-items: center;
+  inline-size: 2.5rem;
+  block-size: 1.375rem;
+  padding-inline: 0.125rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: 9999px;
+  background-color: var(--color-surface-emphasis);
+}
+
+.form-switch::before {
+  content: "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  background-color: var(--color-ink-muted);
+}
+
+.form-switch:checked {
+  border-color: var(--color-brand-border);
+  background-color: var(--color-brand-soft);
+}
+
+.form-switch:checked::before {
+  translate: 1.125rem;
+  background-color: var(--color-brand-ink);
+}
+
+.form-switch:dir(rtl):checked::before {
+  translate: -1.125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .form-switch::before {
+    transition: translate 150ms ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .form-switch {
+    appearance: auto;
+  }
+
+  .form-switch::before {
+    display: none;
+  }
+}
+
+/* Viewport-aware user menu popover with CSS Anchor Positioning + fallback */
+.user-menu-trigger {
+  anchor-name: --app-user-menu-trigger;
+}
+
+@supports (position-area: block-end) {
+  [popover].user-menu-popover {
+    position-anchor: --app-user-menu-trigger;
+    inset: auto;
+    margin: 0;
+    margin-block-start: 0.5rem;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+}
+
+@supports not (position-area: block-end) {
+  [popover].user-menu-popover {
+    position: fixed;
+    inset: 3.5rem 1rem auto auto;
+    margin: 0;
+  }
+}
+
+/* Top-layer toast entry transition */
+.toast-card-enter {
+  transition: opacity 200ms ease, translate 200ms ease;
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  .toast-card-enter {
+    opacity: 0;
+    translate: 0 -0.375rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-card-enter {
+    transition: none;
+  }
+}
+
+@utility custom-scrollbar {
+  --scrollbar-thumb: color-mix(in oklab, var(--color-ink-muted) 65%, transparent);
+  --scrollbar-track: transparent;
+  scrollbar-width: auto;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  @supports not (scrollbar-color: auto) {
+    &::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    &::-webkit-scrollbar-track {
+      background: var(--scrollbar-track);
+      border-radius: 9999px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-thumb);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+  }
+}
