@@ -302,7 +302,9 @@ progress.loading-spinner:indeterminate {
 
 @utility form-picker-control {
   @apply min-h-9 w-full min-w-0 rounded-lg border border-line-strong bg-surface py-1.5 ps-3 pe-9 font-normal text-body leading-snug text-ink shadow-theme-xs;
-  @apply focus:border-brand-focus focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand aria-invalid:border-danger;
+  @apply focus:border-brand-focus focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  @apply enabled:aria-invalid:border-danger enabled:aria-invalid:focus-visible:outline-danger;
+  @apply enabled:data-[success=true]:border-success enabled:data-[success=true]:focus-visible:outline-success;
   @apply disabled:cursor-not-allowed disabled:border-line disabled:bg-canvas disabled:text-ink-muted disabled:opacity-75 pointer-coarse:min-h-11;
 }
 
@@ -329,6 +331,10 @@ progress.loading-spinner:indeterminate {
     .form-select,
     .form-select::picker(select) {
       appearance: base-select;
+    }
+
+    .form-select {
+      align-items: center;
     }
 
     .form-select::picker(select) {

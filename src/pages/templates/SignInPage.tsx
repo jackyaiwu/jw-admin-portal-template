@@ -5,13 +5,14 @@ import { SITE_CONFIG } from "../../config/siteConfig";
 import { useMockAuth } from "../../context/MockAuthContext";
 import { useToast } from "../../context/ToastContext";
 
+type SignInField = "email" | "password";
+
 export default function SignInPage() {
   const navigate = useNavigate();
   const { signIn } = useMockAuth();
   const { showToast } = useToast();
 
-  const [email, setEmail] = useState("designer@uiux.local");
-  const [password, setPassword] = useState("123456");
+  const [errors, setErrors] = useState<Partial<Record<SignInField, string>>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const timerRef = useRef<number | null>(null);
 
@@ -24,8 +25,11 @@ export default function SignInPage() {
   }, []);
 
   const completeMockLogin = (targetEmail: string, targetName?: string) => {
+    if (timerRef.current !== null) return;
+
     setIsSubmitting(true);
     timerRef.current = window.setTimeout(() => {
+      timerRef.current = null;
       signIn(targetEmail, targetName);
       showToast({
         variant: "success",
@@ -36,54 +40,51 @@ export default function SignInPage() {
     }, 350);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim() || !email.includes("@")) {
-      showToast({
-        variant: "error",
-        title: "请输入有效的邮箱地址",
-      });
-      return;
+  const showFieldError = (field: SignInField, event: React.FormEvent<HTMLInputElement>) => {
+    event.preventDefault();
+    const input = event.currentTarget;
+    const message = input.validity.valueMissing
+      ? (field === "email" ? "请输入邮箱地址" : "请输入密码")
+      : (field === "email" ? "请输入包含 @ 的有效邮箱" : "密码不能只包含空白字符");
+    setErrors((current) => ({ ...current, [field]: message }));
+
+    if (input.form?.querySelector("input:invalid") === input) {
+      requestAnimationFrame(() => input.focus());
     }
-    if (!password.trim()) {
-      showToast({
-        variant: "error",
-        title: "请输入密码",
-      });
-      return;
+  };
+
+  const clearFieldError = (field: SignInField, input: HTMLInputElement) => {
+    if (input.validity.valid) {
+      setErrors((current) => current[field] ? { ...current, [field]: undefined } : current);
     }
-    completeMockLogin(email.trim());
+  };
+
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const fields = new FormData(event.currentTarget);
+    const email = String(fields.get("email") ?? "").trim();
+    completeMockLogin(email);
   };
 
   return (
     <>
       <PageMeta title={`登录 | ${SITE_CONFIG.brandName}`} />
-      <div className="min-h-svh flex flex-col items-center justify-center p-4 bg-canvas relative">
-        <div className="fixed top-4 right-4">
-          <Link
-            to="/"
-            className="min-h-9 px-3 inline-flex items-center gap-1.5 rounded-lg border border-line bg-surface text-caption font-medium text-ink-secondary hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 transition"
-          >
-            ← 返回总览
-          </Link>
-        </div>
-
-        <div className="w-full max-w-md bg-surface rounded-2xl border border-line shadow-theme-xl p-6 sm:p-10">
+      <main className="flex min-h-svh flex-col items-center justify-center bg-canvas p-4">
+        <div className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-theme-xl sm:p-10">
           <div className="text-center">
-            <div className="inline-flex w-14 h-14 rounded-2xl items-center justify-center mb-3">
-              <img
-                src={SITE_CONFIG.logoSrc}
-                alt=""
-                className="w-14 h-14 object-contain"
-              />
-            </div>
-
+            <img
+              src={SITE_CONFIG.logoSrc}
+              alt=""
+              width={56}
+              height={56}
+              className="mb-3 inline-block size-14 object-contain"
+            />
             <h1 className="text-title-page font-semibold text-ink">
               {SITE_CONFIG.brandName}
             </h1>
           </div>
 
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+          <form method="post" onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <Label htmlFor="signin-email" required>
                 邮箱
@@ -96,8 +97,12 @@ export default function SignInPage() {
                 spellCheck={false}
                 enterKeyHint="next"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                defaultValue="designer@uiux.local"
+                error={Boolean(errors.email)}
+                hint={errors.email}
+                aria-invalid={Boolean(errors.email)}
+                onInvalid={(event) => showFieldError("email", event)}
+                onChange={(event) => clearFieldError("email", event.currentTarget)}
                 placeholder="name@company.com"
                 disabled={isSubmitting}
               />
@@ -114,8 +119,13 @@ export default function SignInPage() {
                 autoComplete="current-password"
                 enterKeyHint="done"
                 required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                pattern=".*\S.*"
+                defaultValue="123456"
+                error={Boolean(errors.password)}
+                hint={errors.password}
+                aria-invalid={Boolean(errors.password)}
+                onInvalid={(event) => showFieldError("password", event)}
+                onChange={(event) => clearFieldError("password", event.currentTarget)}
                 placeholder="请输入密码"
                 disabled={isSubmitting}
               />
@@ -158,8 +168,18 @@ export default function SignInPage() {
               </span>
             </Button>
           </div>
+
+          <p className="mt-5 text-center text-body-sm text-ink-muted">
+            还没有账号？{" "}
+            <Link
+              to="/signup"
+              className="rounded-sm font-medium text-brand-ink underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+            >
+              注册账号
+            </Link>
+          </p>
         </div>
-      </div>
+      </main>
     </>
   );
 }

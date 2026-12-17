@@ -96,28 +96,22 @@ export const NAV_GROUPS: NavMenuGroup[] = [
         description: "单选下拉与支持连续勾选的多选下拉",
       },
       {
-        id: "radio",
-        name: "Radio 单选",
-        path: "/components/radio",
-        description: "互斥选项与键盘方向键切换",
-      },
-      {
-        id: "checkbox",
-        name: "Checkbox 复选框",
-        path: "/components/checkbox",
-        description: "独立勾选与禁用状态",
-      },
-      {
-        id: "switch",
-        name: "Switch 开关",
-        path: "/components/switch",
-        description: "用于开启或关闭设置的双态控件",
+        id: "choice-input",
+        name: "选项控件",
+        path: "/components/choice-input",
+        description: "复选框、单选框与开关的用法和状态",
       },
       {
         id: "date-range",
         name: "DateRange 日期范围",
         path: "/components/date-range",
         description: "起止日期选择、顺序校验与窄屏换行",
+      },
+      {
+        id: "slider",
+        name: "滑块",
+        path: "/components/slider",
+        description: "数值区间选择、步长和校验提示",
       },
       {
         id: "transfer",
@@ -169,9 +163,21 @@ export const NAV_GROUPS: NavMenuGroup[] = [
     items: [
       {
         id: "signin",
-        name: "SignIn 登录页",
+        name: "登录页",
         path: "/signin",
         description: "独立全屏登录页模板",
+      },
+      {
+        id: "signup",
+        name: "注册页",
+        path: "/signup",
+        description: "独立全屏注册页模板",
+      },
+      {
+        id: "form-validation",
+        name: "表单校验",
+        path: "/templates/form-validation",
+        description: "空表单的必填校验、字段提示与重置",
       },
       {
         id: "not-found",

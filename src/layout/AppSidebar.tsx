@@ -136,28 +136,22 @@ const SUB_ITEM_ICONS: Record<string, React.ReactNode> = {
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M7 12h3m4-1.5 2 2 2-2" />
     </svg>
   ),
-  radio: (
-    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="8" strokeWidth={1.8} />
-      <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none" />
-    </svg>
-  ),
-  checkbox: (
+  "choice-input": (
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <rect x="4" y="4" width="16" height="16" rx="2.5" strokeWidth={1.8} />
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="m8 12 2.5 2.5L16 9" />
-    </svg>
-  ),
-  switch: (
-    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <rect x="3" y="7" width="18" height="10" rx="5" strokeWidth={1.8} />
-      <circle cx="15.5" cy="12" r="2.2" strokeWidth={1.8} />
     </svg>
   ),
   "date-range": (
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <rect x="4" y="5" width="16" height="15" rx="2" strokeWidth={1.8} />
       <path strokeLinecap="round" strokeWidth={1.8} d="M8 3v4m8-4v4M4 10h16M8 15h8" />
+    </svg>
+  ),
+  slider: (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeWidth={1.8} d="M4 12h5m6 0h5" />
+      <circle cx="12" cy="12" r="3" strokeWidth={1.8} />
     </svg>
   ),
   transfer: (
@@ -210,6 +204,23 @@ const SUB_ITEM_ICONS: Record<string, React.ReactNode> = {
         strokeWidth={1.8}
         d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4M10 17l5-5-5-5M15 12H3"
       />
+    </svg>
+  ),
+  signup: (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <circle cx="9" cy="7" r="3.5" strokeWidth={1.8} />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.8}
+        d="M3 20v-1a5 5 0 015-5h2a5 5 0 015 5v1m4-12v6m-3-3h6"
+      />
+    </svg>
+  ),
+  "form-validation": (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <rect x="5" y="3" width="14" height="18" rx="2" strokeWidth={1.8} />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 8h6m-6 6 2 2 4-4" />
     </svg>
   ),
   "not-found": (

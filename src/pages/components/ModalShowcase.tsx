@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button, Input, Label, Modal, TextArea } from "../../components";
 import { useToast } from "../../context/ToastContext";
 import {
   DemoCard,
   PropsTable,
 } from "../../showcase/ShowcaseComponents";
+
+type ProjectField = "name" | "owner";
 
 export default function ModalShowcase() {
   const { showToast } = useToast();
@@ -15,6 +17,7 @@ export default function ModalShowcase() {
   const [name, setName] = useState("");
   const [owner, setOwner] = useState("");
   const [remark, setRemark] = useState("");
+  const [errors, setErrors] = useState<Partial<Record<ProjectField, string>>>({});
   const submitTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -30,6 +33,7 @@ export default function ModalShowcase() {
     setName("");
     setOwner("");
     setRemark("");
+    setErrors({});
     setIsOpen(true);
   };
 
@@ -38,14 +42,28 @@ export default function ModalShowcase() {
     setName("统一设计系统规范");
     setOwner("siyuan.chen@uiux.local");
     setRemark("收敛全公司互联网产品统一组件与色彩字体标准。");
+    setErrors({});
     setIsOpen(true);
   };
 
-  const handleSubmit = () => {
-    if (!name.trim()) {
-      showToast({ variant: "error", title: "请输入项目名称" });
-      return;
+  function showFieldError(field: ProjectField, event: FormEvent<HTMLInputElement>) {
+    event.preventDefault();
+    const input = event.currentTarget;
+    const message = field === "name" ? "请输入项目名称" : "请输入包含 @ 的有效邮箱";
+    setErrors((current) => ({ ...current, [field]: message }));
+
+    if (input.form?.querySelector("input:invalid") === input) {
+      requestAnimationFrame(() => input.focus());
     }
+  }
+
+  function clearFieldError(field: ProjectField, input: HTMLInputElement) {
+    if (input.validity.valid) {
+      setErrors((current) => current[field] ? { ...current, [field]: undefined } : current);
+    }
+  }
+
+  const handleSubmit = () => {
     setSubmitting(true);
     submitTimerRef.current = window.setTimeout(() => {
       setSubmitting(false);
@@ -80,7 +98,15 @@ export default function ModalShowcase() {
       id="proj-name"
       placeholder="请输入项目名称"
       value={name}
-      onChange={(e) => setName(e.target.value)}
+      required
+      pattern=".*\\S.*"
+      error={Boolean(errors.name)}
+      hint={errors.name}
+      onInvalid={(event) => showFieldError("name", event)}
+      onChange={(event) => {
+        setName(event.currentTarget.value);
+        clearFieldError("name", event.currentTarget);
+      }}
     />
   </div>
   <div>
@@ -90,7 +116,13 @@ export default function ModalShowcase() {
       type="email"
       placeholder="name@company.com"
       value={owner}
-      onChange={(e) => setOwner(e.target.value)}
+      error={Boolean(errors.owner)}
+      hint={errors.owner}
+      onInvalid={(event) => showFieldError("owner", event)}
+      onChange={(event) => {
+        setOwner(event.currentTarget.value);
+        clearFieldError("owner", event.currentTarget);
+      }}
     />
   </div>
   <div>
@@ -129,7 +161,15 @@ export default function ModalShowcase() {
               id="proj-name"
               placeholder="请输入项目名称"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              required
+              pattern=".*\S.*"
+              error={Boolean(errors.name)}
+              hint={errors.name}
+              onInvalid={(event) => showFieldError("name", event)}
+              onChange={(event) => {
+                setName(event.currentTarget.value);
+                clearFieldError("name", event.currentTarget);
+              }}
             />
           </div>
           <div>
@@ -141,7 +181,13 @@ export default function ModalShowcase() {
               type="email"
               placeholder="name@company.com"
               value={owner}
-              onChange={(e) => setOwner(e.target.value)}
+              error={Boolean(errors.owner)}
+              hint={errors.owner}
+              onInvalid={(event) => showFieldError("owner", event)}
+              onChange={(event) => {
+                setOwner(event.currentTarget.value);
+                clearFieldError("owner", event.currentTarget);
+              }}
             />
           </div>
           <div>

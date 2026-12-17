@@ -10,6 +10,7 @@ import {
   TableContainer,
   TableHeader,
   TableRow,
+  type TableSelection,
 } from "../../components";
 import { useToast } from "../../context/ToastContext";
 import {
@@ -80,6 +81,7 @@ const STATUS_MAP = {
 export default function TableShowcase() {
   const { showToast } = useToast();
   const [rows, setRows] = useState<MockMember[]>(INITIAL_ROWS);
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
 
   const toggleStatus = (id: string) => {
     setRows((prev) =>
@@ -95,139 +97,199 @@ export default function TableShowcase() {
     );
   };
 
+  function renderMemberTable(labelId: string, selection?: TableSelection<string>) {
+    return (
+      <TableContainer ariaLabelledBy={labelId}>
+        <Table aria-labelledby={labelId} selection={selection}>
+          <TableHeader sticky>
+            <TableRow>
+              <TableCell isHeader>编号</TableCell>
+              <TableCell isHeader>成员信息</TableCell>
+              <TableCell isHeader>角色</TableCell>
+              <TableCell isHeader>状态</TableCell>
+              <TableCell isHeader>可用额度</TableCell>
+              <TableCell isHeader align="right">
+                操作
+              </TableCell>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map((row) => {
+              const st = STATUS_MAP[row.status];
+              return (
+                <TableRow key={row.id} rowKey={selection ? row.id : undefined}>
+                  <TableCell tabular tone="muted">
+                    <span className="font-mono">{row.id}</span>
+                  </TableCell>
+                  <TableCell subText={row.email}>{row.name}</TableCell>
+                  <TableCell>
+                    <DataBadge
+                      onClick={() =>
+                        showToast({
+                          variant: "info",
+                          title: `${row.name} 关联了 ${row.roleCount} 个角色`,
+                        })
+                      }
+                    >
+                      {row.roleCount} 个角色
+                    </DataBadge>
+                  </TableCell>
+                  <TableCell>
+                    <Badge color={st.color}>{st.label}</Badge>
+                  </TableCell>
+                  <TableCell
+                    tabular
+                    subText={row.quotaSubText}
+                    subTextVariant={row.quotaSubVariant}
+                  >
+                    {row.quota.toLocaleString()} 分钟
+                  </TableCell>
+                  <TableCell align="right">
+                    <div className="inline-flex items-center justify-end gap-1.5">
+                      <DataButton
+                        color="primary"
+                        onClick={() =>
+                          showToast({
+                            variant: "info",
+                            title: `编辑 ${row.name}`,
+                          })
+                        }
+                      >
+                        编辑
+                      </DataButton>
+                      <DataButton
+                        color={row.status === "active" ? "error" : "success"}
+                        onClick={() => toggleStatus(row.id)}
+                      >
+                        {row.status === "active" ? "禁用" : "启用"}
+                      </DataButton>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    );
+  }
+
   return (
     <div className="space-y-5">
       <DemoCard
         title="标准数据表格"
-        code={`import {
+        code={`import { useState } from "react";
+import {
   TableContainer, Table, TableHeader, TableBody, TableRow, TableCell,
-  Badge, DataBadge, DataButton,
+  Badge, DataBadge, DataButton, type TableSelection,
 } from "@/components";
 
-<TableContainer ariaLabel="团队成员与额度列表">
-  <Table>
-    <TableHeader sticky>
-      <TableRow>
-        <TableCell isHeader>编号</TableCell>
-        <TableCell isHeader>成员信息</TableCell>
-        <TableCell isHeader>角色</TableCell>
-        <TableCell isHeader>状态</TableCell>
-        <TableCell isHeader>可用额度</TableCell>
-        <TableCell isHeader align="right">操作</TableCell>
-      </TableRow>
-    </TableHeader>
-    <TableBody>
-      {rows.map((row) => (
-        <TableRow key={row.id}>
-          <TableCell tabular tone="muted">
-            <span className="font-mono">{row.id}</span>
-          </TableCell>
-          <TableCell subText={row.email}>{row.name}</TableCell>
-          <TableCell>
-            <DataBadge onClick={() => {}}>{row.roleCount} 个角色</DataBadge>
-          </TableCell>
-          <TableCell>
-            <Badge color={STATUS_MAP[row.status].color}>
-              {STATUS_MAP[row.status].label}
-            </Badge>
-          </TableCell>
-          <TableCell
-            tabular
-            subText={row.quotaSubText}
-            subTextVariant={row.quotaSubVariant}
-          >
-            {row.quota.toLocaleString()} 分钟
-          </TableCell>
-          <TableCell align="right">
-            <div className="inline-flex items-center justify-end gap-1.5">
-              <DataButton color="primary">编辑</DataButton>
-              <DataButton
-                color={row.status === "active" ? "error" : "success"}
-                onClick={() => toggleStatus(row.id)}
-              >
-                {row.status === "active" ? "禁用" : "启用"}
-              </DataButton>
-            </div>
-          </TableCell>
-        </TableRow>
-      ))}
-    </TableBody>
-  </Table>
-</TableContainer>`}
-      >
-        <TableContainer ariaLabel="团队成员与额度列表">
-          <Table>
-            <TableHeader sticky>
-              <TableRow>
-                <TableCell isHeader>编号</TableCell>
-                <TableCell isHeader>成员信息</TableCell>
-                <TableCell isHeader>角色</TableCell>
-                <TableCell isHeader>状态</TableCell>
-                <TableCell isHeader>可用额度</TableCell>
-                <TableCell isHeader align="right">
-                  操作
+function MemberTables() {
+  const [selectedKeys, setSelectedKeys] = useState<string[]>([]);
+
+  function renderMemberTable(labelId: string, selection?: TableSelection<string>) {
+    return (
+      <TableContainer ariaLabelledBy={labelId}>
+        <Table aria-labelledby={labelId} selection={selection}>
+          <TableHeader sticky>
+            <TableRow>
+              <TableCell isHeader>编号</TableCell>
+              <TableCell isHeader>成员信息</TableCell>
+              <TableCell isHeader>角色</TableCell>
+              <TableCell isHeader>状态</TableCell>
+              <TableCell isHeader>可用额度</TableCell>
+              <TableCell isHeader align="right">操作</TableCell>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {rows.map((row) => (
+              <TableRow key={row.id} rowKey={selection ? row.id : undefined}>
+                <TableCell tabular tone="muted">
+                  <span className="font-mono">{row.id}</span>
+                </TableCell>
+                <TableCell subText={row.email}>{row.name}</TableCell>
+                <TableCell>
+                  <DataBadge onClick={() => {}}>{row.roleCount} 个角色</DataBadge>
+                </TableCell>
+                <TableCell>
+                  <Badge color={STATUS_MAP[row.status].color}>
+                    {STATUS_MAP[row.status].label}
+                  </Badge>
+                </TableCell>
+                <TableCell
+                  tabular
+                  subText={row.quotaSubText}
+                  subTextVariant={row.quotaSubVariant}
+                >
+                  {row.quota.toLocaleString()} 分钟
+                </TableCell>
+                <TableCell align="right">
+                  <div className="inline-flex items-center justify-end gap-1.5">
+                    <DataButton color="primary">编辑</DataButton>
+                    <DataButton
+                      color={row.status === "active" ? "error" : "success"}
+                      onClick={() => toggleStatus(row.id)}
+                    >
+                      {row.status === "active" ? "禁用" : "启用"}
+                    </DataButton>
+                  </div>
                 </TableCell>
               </TableRow>
-            </TableHeader>
-            <TableBody>
-              {rows.map((row) => {
-                const st = STATUS_MAP[row.status];
-                return (
-                  <TableRow key={row.id}>
-                    <TableCell tabular tone="muted">
-                      <span className="font-mono">{row.id}</span>
-                    </TableCell>
-                    <TableCell subText={row.email}>{row.name}</TableCell>
-                    <TableCell>
-                      <DataBadge
-                        onClick={() =>
-                          showToast({
-                            variant: "info",
-                            title: `${row.name} 关联了 ${row.roleCount} 个角色`,
-                          })
-                        }
-                      >
-                        {row.roleCount} 个角色
-                      </DataBadge>
-                    </TableCell>
-                    <TableCell>
-                      <Badge color={st.color}>{st.label}</Badge>
-                    </TableCell>
-                    <TableCell
-                      tabular
-                      subText={row.quotaSubText}
-                      subTextVariant={row.quotaSubVariant}
-                    >
-                      {row.quota.toLocaleString()} 分钟
-                    </TableCell>
-                    <TableCell align="right">
-                      <div className="inline-flex items-center justify-end gap-1.5">
-                        <DataButton
-                          color="primary"
-                          onClick={() =>
-                            showToast({
-                              variant: "info",
-                              title: `编辑 ${row.name}`,
-                            })
-                          }
-                        >
-                          编辑
-                        </DataButton>
-                        <DataButton
-                          color={row.status === "active" ? "error" : "success"}
-                          onClick={() => toggleStatus(row.id)}
-                        >
-                          {row.status === "active" ? "禁用" : "启用"}
-                        </DataButton>
-                      </div>
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </TableContainer>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+    );
+  }
+
+  return (
+    <>
+      <h3 id="standard-table-title">普通表格</h3>
+      {renderMemberTable("standard-table-title")}
+
+      <h3 id="selectable-table-title">可勾选表格</h3>
+      {renderMemberTable("selectable-table-title", {
+        rowKeys: rows.map((row) => row.id),
+        value: selectedKeys,
+        onChange: setSelectedKeys,
+      })}
+    </>
+  );
+}`}
+      >
+        <div className="space-y-5">
+          <section className="space-y-2">
+            <h3 id="standard-table-title" className="text-title-card font-semibold text-ink">
+              普通表格
+            </h3>
+            {renderMemberTable("standard-table-title")}
+          </section>
+
+          <section className="space-y-2">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 id="selectable-table-title" className="text-title-card font-semibold text-ink">
+                可勾选表格
+              </h3>
+              <p role="status" className="text-body-sm text-ink-muted tabular-nums">
+                已勾选 {selectedKeys.length} 行
+              </p>
+            </div>
+            {renderMemberTable("selectable-table-title", {
+              rowKeys: rows.map((row) => row.id),
+              value: selectedKeys,
+              onChange: setSelectedKeys,
+            })}
+          </section>
+        </div>
       </DemoCard>
+
+      <PropsTable
+        title="行勾选配置"
+        rows={[
+          { name: "Table.selection", type: "TableSelection", description: "启用勾选。rowKeys 是当前页可勾选行键，value 是已选行键，onChange 接收变更后的行键。全选只操作当前页" },
+          { name: "TableRow.rowKey", type: "React.Key", description: "行的唯一键，与 selection.rowKeys 对应" },
+        ]}
+      />
 
       <PropsTable
         title="TableCell Props"

@@ -49,6 +49,7 @@ export {
 export type {
   TableContainerProps,
   TableProps,
+  TableSelection,
   TableHeaderProps,
   TableBodyProps,
   TableRowProps,
@@ -62,8 +63,8 @@ export { default as Transfer } from "./ui/transfer/Transfer";
 export type { TransferProps } from "./ui/transfer/Transfer";
 
 // Form Components
-export { default as Label } from "./form/Label";
-export type { LabelProps } from "./form/Label";
+export { default as Label } from "./form/label/Label";
+export type { LabelProps } from "./form/label/Label";
 
 export { default as Input } from "./form/input/Input";
 export type { InputProps } from "./form/input/Input";
@@ -71,17 +72,17 @@ export type { InputProps } from "./form/input/Input";
 export { default as TextArea } from "./form/input/TextArea";
 export type { TextAreaProps } from "./form/input/TextArea";
 
-export { default as Select } from "./form/input/Select";
-export type { SelectProps } from "./form/input/Select";
+export { default as Select } from "./form/select/Select";
+export type { SelectOption, SelectProps } from "./form/select/Select";
 
-export { default as MultiSelect } from "./form/input/MultiSelect";
-export type { MultiSelectOption, MultiSelectProps } from "./form/input/MultiSelect";
+export { ChoiceInput } from "./form/choice/ChoiceInput";
+export type { ChoiceInputProps } from "./form/choice/ChoiceInput";
 
-export { Checkbox, Radio, Switch } from "./form/input/ChoiceInput";
-export type { CheckboxProps, RadioProps, SwitchProps } from "./form/input/ChoiceInput";
+export { default as DateRange } from "./form/date-range/DateRange";
+export type { DateRangeProps, DateRangeValue } from "./form/date-range/DateRange";
 
-export { default as DateRange } from "./form/input/DateRange";
-export type { DateRangeProps, DateRangeValue } from "./form/input/DateRange";
+export { default as Slider } from "./form/slider/Slider";
+export type { SliderProps } from "./form/slider/Slider";
 
 // Layout Components
 export { default as AppShell } from "./layout/AppShell";

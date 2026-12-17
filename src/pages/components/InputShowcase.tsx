@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button, Input, Label } from "../../components";
 import { useToast } from "../../context/ToastContext";
 import {
@@ -10,10 +10,22 @@ export default function InputShowcase() {
   const { showToast } = useToast();
   const [username, setUsername] = useState("jacky.wu");
   const [keyword, setKeyword] = useState("");
+  const [searched, setSearched] = useState(false);
   const [email, setEmail] = useState("invalid-email");
   const [password, setPassword] = useState("secret123");
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const isEmailInvalid = email.length > 0 && !email.includes("@");
+  const keywordError = searched && !keyword.trim() ? "请输入查询关键字" : undefined;
+
+  function handleSearch() {
+    setSearched(true);
+    if (!keyword.trim()) {
+      requestAnimationFrame(() => searchInputRef.current?.focus());
+      return;
+    }
+    showToast({ variant: "info", title: `查询：${keyword}` });
+  }
 
   return (
     <div className="space-y-5">
@@ -29,12 +41,18 @@ export default function InputShowcase() {
 <Input id="demo-pwd" type="password" placeholder="请输入密码" value={password} onChange={(e) => setPassword(e.target.value)} />
 
 {/* 输入框与标准按钮并排等高组合 */}
-<div className="flex items-center gap-2">
+<div className="flex items-start gap-2">
   <div className="flex-1">
-    <Input placeholder="输入项目名称或成员邮箱..." value={keyword} onChange={(e) => setKeyword(e.target.value)} />
+    <Input
+      placeholder="输入项目名称或成员邮箱..."
+      value={keyword}
+      onChange={(event) => setKeyword(event.currentTarget.value)}
+      error={Boolean(keywordError)}
+      hint={keywordError}
+    />
   </div>
-  <Button variant="primary">查询</Button>
-  <Button variant="outline">重置</Button>
+  <Button variant="primary" onClick={handleSearch}>查询</Button>
+  <Button variant="outline" onClick={() => { setKeyword(""); setSearched(false); }}>重置</Button>
 </div>
 
 {/* 成功 / 错误 / 禁用状态 */}
@@ -65,29 +83,28 @@ export default function InputShowcase() {
             </div>
             <div className="md:col-span-2">
               <Label htmlFor="demo-search">输入框与按钮并排组合</Label>
-              <div className="flex items-center gap-2">
+              <div className="flex items-start gap-2">
                 <div className="flex-1">
                   <Input
                     id="demo-search"
+                    ref={searchInputRef}
                     placeholder="输入项目名称或成员邮箱..."
                     value={keyword}
-                    onChange={(e) => setKeyword(e.target.value)}
+                    onChange={(event) => setKeyword(event.currentTarget.value)}
+                    error={Boolean(keywordError)}
+                    hint={keywordError}
                   />
                 </div>
-                <Button
-                  variant="primary"
-                  onClick={() =>
-                    showToast({
-                      variant: "info",
-                      title: keyword.trim()
-                        ? `查询：${keyword}`
-                        : "请输入查询关键字",
-                    })
-                  }
-                >
+                <Button variant="primary" onClick={handleSearch}>
                   查询
                 </Button>
-                <Button variant="outline" onClick={() => setKeyword("")}>
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setKeyword("");
+                    setSearched(false);
+                  }}
+                >
                   重置
                 </Button>
               </div>

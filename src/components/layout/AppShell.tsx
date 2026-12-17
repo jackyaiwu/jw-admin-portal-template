@@ -382,15 +382,9 @@ const ShellContent: React.FC<AppShellProps> = ({
                   <div className="relative" ref={dropdownWrapperRef}>
                     <button
                       type="button"
-                      {...(SUPPORTS_POPOVER
-                        ? ({ popovertarget: userMenuId } as Record<
-                            string,
-                            string
-                          >)
-                        : {
-                            onClick: () => setUserDropdownOpen((v) => !v),
-                            "aria-expanded": userDropdownOpen,
-                          })}
+                      popoverTarget={SUPPORTS_POPOVER ? userMenuId : undefined}
+                      onClick={SUPPORTS_POPOVER ? undefined : () => setUserDropdownOpen((v) => !v)}
+                      aria-expanded={SUPPORTS_POPOVER ? undefined : userDropdownOpen}
                       className="user-menu-trigger flex items-center gap-2.5 pl-1.5 pr-2.5 py-1 rounded-xl hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 transition"
                     >
                       <span className="flex items-center justify-center w-8 h-8 rounded-full bg-brand-soft text-brand-ink ring-1 ring-inset ring-brand-border text-caption font-semibold">
@@ -421,7 +415,7 @@ const ShellContent: React.FC<AppShellProps> = ({
                       <div
                         id={userMenuId}
                         ref={popoverRef}
-                        {...({ popover: "auto" } as Record<string, string>)}
+                        popover="auto"
                         className="user-menu-popover w-60 rounded-xl border border-line bg-surface text-ink shadow-theme-lg px-0 py-2"
                       >
                         {renderUserMenuBody()}

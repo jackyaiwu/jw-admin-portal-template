@@ -1,7 +1,7 @@
 import type React from "react";
 
 export type ButtonVariant = "primary" | "outline" | "danger";
-export type ButtonType = "button" | "submit";
+export type ButtonType = "button" | "submit" | "reset";
 
 export interface ButtonProps
   extends Omit<

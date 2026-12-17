@@ -1,4 +1,6 @@
+import { createContext, useContext } from "react";
 import type React from "react";
+import { ChoiceInput } from "../../form/choice/ChoiceInput";
 
 export interface TableContainerProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "className" | "style"> {
@@ -7,11 +9,18 @@ export interface TableContainerProps
   ref?: React.Ref<HTMLDivElement>;
 }
 
-export interface TableProps
+export interface TableSelection<Key extends React.Key = React.Key> {
+  rowKeys: readonly Key[];
+  value: readonly Key[];
+  onChange: (value: Key[]) => void;
+}
+
+export interface TableProps<Key extends React.Key = React.Key>
   extends Omit<
     React.TableHTMLAttributes<HTMLTableElement>,
     "className" | "style"
   > {
+  selection?: TableSelection<Key>;
   ref?: React.Ref<HTMLTableElement>;
 }
 
@@ -37,6 +46,7 @@ export interface TableRowProps
     React.HTMLAttributes<HTMLTableRowElement>,
     "className" | "style"
   > {
+  rowKey?: React.Key;
   ref?: React.Ref<HTMLTableRowElement>;
 }
 
@@ -72,6 +82,85 @@ const SUBTEXT_COLOR_CLASSES: Record<TableCellSubTextVariant, string> = {
   error: "text-danger-ink",
 };
 
+interface SelectionCheckbox {
+  checked: boolean;
+  indeterminate?: boolean;
+  disabled?: boolean;
+  toggle: (checked: boolean) => void;
+}
+
+interface TableSelectionState {
+  isHeader: boolean;
+  selectAll: SelectionCheckbox;
+  getRow: (key: React.Key) => SelectionCheckbox | undefined;
+}
+
+const TableSelectionContext = createContext<TableSelectionState | null>(null);
+
+function createSelectionState<Key extends React.Key>(selection: TableSelection<Key>): TableSelectionState {
+  const rowKeys = new Map<React.Key, Key>(selection.rowKeys.map((key) => [key, key]));
+  const selected = new Set(selection.value);
+  const selectedCount = Array.from(rowKeys.values()).filter((key) => selected.has(key)).length;
+  const allSelected = rowKeys.size > 0 && selectedCount === rowKeys.size;
+
+  function toggleKeys(keys: Iterable<Key>, checked: boolean) {
+    const next = new Set(selected);
+    for (const key of keys) {
+      if (checked) next.add(key);
+      else next.delete(key);
+    }
+    selection.onChange(Array.from(next));
+  }
+
+  return {
+    isHeader: false,
+    selectAll: {
+      checked: allSelected,
+      indeterminate: selectedCount > 0 && !allSelected,
+      disabled: rowKeys.size === 0,
+      toggle: (checked) => toggleKeys(rowKeys.values(), checked),
+    },
+    getRow(key) {
+      const rowKey = rowKeys.get(key);
+      if (rowKey === undefined) return undefined;
+      return {
+        checked: selected.has(rowKey),
+        toggle: (checked) => toggleKeys([rowKey], checked),
+      };
+    },
+  };
+}
+
+function SelectionCell({ selection, rowKey }: { selection: TableSelectionState; rowKey?: React.Key }) {
+  const { isHeader } = selection;
+  const Cell = isHeader ? "th" : "td";
+  const checkbox = isHeader ? selection.selectAll : rowKey === undefined ? undefined : selection.getRow(rowKey);
+
+  return (
+    <Cell
+      scope={isHeader ? "col" : undefined}
+      className="w-px px-2 text-center align-middle [&_label]:justify-center [&_label]:gap-0"
+      onClick={checkbox ? (event) => event.stopPropagation() : undefined}
+    >
+      {checkbox && (
+        <span className={isHeader ? "hidden group-first:inline-block" : "contents"}>
+          <ChoiceInput
+            type="checkbox"
+            label=""
+            aria-label={isHeader ? "全选本页" : `选择行 ${rowKey}`}
+            checked={checkbox.checked}
+            disabled={checkbox.disabled}
+            ref={(input) => {
+              if (input) input.indeterminate = Boolean(checkbox.indeterminate);
+            }}
+            onChange={(event) => checkbox.toggle(event.currentTarget.checked)}
+          />
+        </span>
+      )}
+    </Cell>
+  );
+}
+
 export const TableContainer: React.FC<TableContainerProps> = ({
   children,
   ariaLabel,
@@ -100,17 +189,24 @@ export const TableContainer: React.FC<TableContainerProps> = ({
   );
 };
 
-export const Table: React.FC<TableProps> = ({ children, ref, ...rest }) => {
+export function Table<Key extends React.Key = React.Key>({
+  children,
+  selection,
+  ref,
+  ...rest
+}: TableProps<Key>) {
   return (
-    <table
-      ref={ref}
-      className="min-w-full border-separate border-spacing-0 text-left"
-      {...rest}
-    >
-      {children}
-    </table>
+    <TableSelectionContext.Provider value={selection ? createSelectionState(selection) : null}>
+      <table
+        ref={ref}
+        className="min-w-full border-separate border-spacing-0 text-left"
+        {...rest}
+      >
+        {children}
+      </table>
+    </TableSelectionContext.Provider>
   );
-};
+}
 
 export const TableHeader: React.FC<TableHeaderProps> = ({
   children,
@@ -118,13 +214,17 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
   ref,
   ...rest
 }) => {
+  const selection = useContext(TableSelectionContext);
+
   return (
     <thead
       ref={ref}
       className={`bg-surface-muted [&_th]:border-b [&_th]:border-line${sticky ? " sticky top-0 z-10" : ""}`}
       {...rest}
     >
-      {children}
+      <TableSelectionContext.Provider value={selection && { ...selection, isHeader: true }}>
+        {children}
+      </TableSelectionContext.Provider>
     </thead>
   );
 };
@@ -148,9 +248,12 @@ export const TableBody: React.FC<TableBodyProps> = ({
 export const TableRow: React.FC<TableRowProps> = ({
   children,
   onClick,
+  rowKey,
   ref,
   ...rest
 }) => {
+  const selection = useContext(TableSelectionContext);
+
   return (
     <tr
       ref={ref}
@@ -158,6 +261,7 @@ export const TableRow: React.FC<TableRowProps> = ({
       className={`group transition-colors hover:bg-canvas${onClick ? " cursor-pointer" : ""}`}
       {...rest}
     >
+      {selection && <SelectionCell selection={selection} rowKey={rowKey} />}
       {children}
     </tr>
   );

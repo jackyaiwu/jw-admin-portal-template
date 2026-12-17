@@ -179,7 +179,7 @@ src/
 │   ├── index.ts          # 组件统一出口 (barrel export)
 │   ├── layout/           # AppShell（内置侧栏、56px 顶栏、用户菜单、移动端抽屉与标准边距）
 │   ├── ui/               # Badge & DataBadge / Button & DataButton / Modal / Pagination / Sidebar / Spinner / Table / Transfer
-│   ├── form/             # Label / Input / TextArea / Select / MultiSelect / Radio / Checkbox / Switch / DateRange
+│   ├── form/             # Label / Input / TextArea / Select / ChoiceInput / DateRange / Slider
 │   └── common/           # NotFound / PageMeta / ScrollToTop
 ├── context/
 │   ├── ToastContext.tsx  # 全局通知与倒计时二次确认（随 npm 包导出）
@@ -192,7 +192,7 @@ src/
 └── pages/
     ├── OverviewPage.tsx  # 组件总览页
     ├── components/       # 各组件独立展示页
-    └── templates/        # SignInPage / NotFoundShowcase
+    └── templates/        # SignInPage / SignUpPage / FormValidationPage / NotFoundShowcase
 ```
 
 ### 新增与修改组件规范

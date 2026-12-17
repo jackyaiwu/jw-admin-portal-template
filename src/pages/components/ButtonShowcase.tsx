@@ -110,7 +110,7 @@ export default function ButtonShowcase() {
           { name: "children", type: "ReactNode", required: true, description: "按钮文字" },
           { name: "variant", type: '"primary" | "outline" | "danger"', defaultValue: '"primary"', description: "固定三种按钮样式" },
           { name: "disabled", type: "boolean", defaultValue: "false", description: "是否禁用" },
-          { name: "type", type: '"button" | "submit"', defaultValue: '"button"', description: "普通按钮或表单回车提交按钮" },
+          { name: "type", type: '"button" | "submit" | "reset"', defaultValue: '"button"', description: "普通按钮、表单提交或表单重置" },
         ]}
       />
 

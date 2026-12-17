@@ -15,16 +15,17 @@ import SpinnerShowcase from "./pages/components/SpinnerShowcase";
 import InputShowcase from "./pages/components/InputShowcase";
 import TextAreaShowcase from "./pages/components/TextAreaShowcase";
 import SelectShowcase from "./pages/components/SelectShowcase";
-import RadioShowcase from "./pages/components/RadioShowcase";
-import CheckboxShowcase from "./pages/components/CheckboxShowcase";
-import SwitchShowcase from "./pages/components/SwitchShowcase";
+import ChoiceInputShowcase from "./pages/components/ChoiceInputShowcase";
 import DateRangeShowcase from "./pages/components/DateRangeShowcase";
+import SliderShowcase from "./pages/components/SliderShowcase";
 import TransferShowcase from "./pages/components/TransferShowcase";
 import TableShowcase from "./pages/components/TableShowcase";
 import PaginationShowcase from "./pages/components/PaginationShowcase";
 import ModalShowcase from "./pages/components/ModalShowcase";
 import ToastShowcase from "./pages/components/ToastShowcase";
 import SignInPage from "./pages/templates/SignInPage";
+import SignUpPage from "./pages/templates/SignUpPage";
+import FormValidationPage from "./pages/templates/FormValidationPage";
 import NotFoundShowcase from "./pages/templates/NotFoundShowcase";
 
 export default function App() {
@@ -36,6 +37,7 @@ export default function App() {
           <Routes>
             {/* Full-screen standalone templates */}
             <Route path="/signin" element={<SignInPage />} />
+            <Route path="/signup" element={<SignUpPage />} />
 
             {/* Main Admin Component Showcase Portal */}
             <Route element={<AppLayout />}>
@@ -54,10 +56,12 @@ export default function App() {
               <Route path="/components/textarea" element={<TextAreaShowcase />} />
               <Route path="/components/select" element={<SelectShowcase />} />
               <Route path="/components/multi-select" element={<Navigate to="/components/select" replace />} />
-              <Route path="/components/radio" element={<RadioShowcase />} />
-              <Route path="/components/checkbox" element={<CheckboxShowcase />} />
-              <Route path="/components/switch" element={<SwitchShowcase />} />
+              <Route path="/components/choice-input" element={<ChoiceInputShowcase />} />
+              <Route path="/components/radio" element={<Navigate to="/components/choice-input" replace />} />
+              <Route path="/components/checkbox" element={<Navigate to="/components/choice-input" replace />} />
+              <Route path="/components/switch" element={<Navigate to="/components/choice-input" replace />} />
               <Route path="/components/date-range" element={<DateRangeShowcase />} />
+              <Route path="/components/slider" element={<SliderShowcase />} />
               <Route path="/components/transfer" element={<TransferShowcase />} />
 
               {/* 数据展示 */}
@@ -69,6 +73,7 @@ export default function App() {
               <Route path="/components/toast" element={<ToastShowcase />} />
 
               {/* 页面模板预览 */}
+              <Route path="/templates/form-validation" element={<FormValidationPage />} />
               <Route path="/templates/not-found" element={<NotFoundShowcase />} />
             </Route>
 
