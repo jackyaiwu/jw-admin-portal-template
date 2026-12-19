@@ -43,7 +43,7 @@ jobs:
 
       - name: Install dependencies
         if: steps.check.outputs.published == 'false'
-        run: npm ci
+        run: npm install --no-audit --no-fund
 
       - name: Build library
         if: steps.check.outputs.published == 'false'
