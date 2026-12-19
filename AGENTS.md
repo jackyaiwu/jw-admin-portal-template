@@ -17,9 +17,9 @@
    - 严格落实指南要求的无障碍契约（焦点管理、`aria-*`、`prefers-reduced-motion`、`forced-colors`）以及非 Widely Available 特性的渐进增强 / 特性检测回退（Fallback）。
    - 适配本项目的 **React 19 + TypeScript 5.7 + Tailwind CSS v4** 技术栈（新原生 HTML 属性使用类型安全扩展传递，`:root` / `@starting-style` / `@property` 保持顶层声明）。
 
-## 2. 公司级浅色唯一固定色彩标准（Mandatory: Apple Silver-White + `#007AFF` Digital Sky Blue · Zero Numbered Shades）
+## 2. 企业级浅色唯一固定色彩标准（Mandatory: Apple Silver-White + `#007AFF` Digital Sky Blue · Zero Numbered Shades）
 
-本项目定位为**公司/项目内部互联网产品统一 Look & Feel 标准**，采用 **Apple HIG 纯净无偏色银白底色 + 数码亮天蓝焦点色**，**在 `src/index.css` 的 `@theme` 中已通过 `--color-*: initial;` 彻底移除所有 `25～950` 数字色阶**（如 `gray-500`、`brand-100`、`blue-500` 均已物理禁用），开发与 AI 必须严格按场景使用唯一固定角色类名，**严禁自行挑选深浅或硬编码随机十六进制颜色**：
+本项目定位为**企业级后台与互联网产品统一 Look & Feel 标准**，采用 **Apple HIG 纯净无偏色银白底色 + 数码亮天蓝焦点色**，**在 `src/index.css` 的 `@theme` 中已通过 `--color-*: initial;` 彻底移除所有 `25～950` 数字色阶**（如 `gray-500`、`brand-100`、`blue-500` 均已物理禁用），开发与 AI 必须严格按场景使用唯一固定角色类名，**严禁自行挑选深浅或硬编码随机十六进制颜色**：
 
 1. **背景表面（Apple 纯银白三层表面，严禁给大容器染红/绿/黄状态色）**：
    - 页面大背景：`bg-canvas`（`#F5F5F7` 纯净浅银白画布，无灰霾偏色）
@@ -40,7 +40,7 @@
    - **三种状态反馈**：业务层优先直接调用 `<Badge>`、`<DataButton>`（均提供 `primary | neutral | success | warning | error` 五种固定语义色）、`<DataBadge>`（固定单一柔蓝交互胶囊模式）以及全局 `useToast()`（全站不设行内 Alert 横幅，统一用 Toast 反馈）；若自定义状态块，每种状态仅允许唯一固定三件套 `bg-{success|warning|danger}-soft` + `border-{success|warning|danger}-border` + `text-{success|warning|danger}-ink`。
    - **原生浅色锁定**：始终保持 `:root { color-scheme: light; accent-color: var(--color-brand); }`。
 
-## 3. 公司级唯一固定字体与排版标准（Mandatory: Apple System Font Stack · 7 Fixed Type Tokens）
+## 3. 企业级唯一固定字体与排版标准（Mandatory: Apple System Font Stack · 7 Fixed Type Tokens）
 
 本项目在 `src/index.css` 中已通过 `--font-*: initial;` 与 `--text-*: initial;` **物理锁定字体栈与语义字阶**，开发与 AI 必须严格遵循以下规范，**严禁引入外部 WebFont 网络阻塞、严禁使用已移除的 `text-xs/sm/lg/2xl` 等默认字号或手写 `text-[13px]` 任意像素值**：
 
@@ -63,17 +63,17 @@
    - 保持 `index.html` 的 `<meta name="text-scale" content="scale" />` 以及全局 `h1..h4 { text-wrap: balance }`、`p { text-wrap: pretty; overflow-wrap: break-word }`。
    - 含文字的按钮、输入框、标签容器优先使用 `min-h-*` + 内边距而非写死固定高度，确保系统字体放大至 `200%` 时不裁切文字。
 
-## 4. 公司级单一无分歧组件标准（Mandatory: Opinionated Single Standard · Minimal Options）
+## 4. 企业级单一无分歧组件标准（Mandatory: Opinionated Single Standard · Minimal Options）
 
-本项目**不是**给外部不同团队二次定制的开源通用多变体 UI 库，而是**公司内部唯一标准**：
+本项目定位为**强约束（Opinionated）的企业级统一 UI 组件库**，追求极简一致而非无限多变体定制：
 
 1. **拒绝冗余尺寸、图标插槽与多余分支**：除非存在明确的跨场景结构差异（如常规按钮 `<Button>` 固定 `36px` 仅限 `primary | outline | danger` 三态无图标插槽，数据行操作用五色 `<DataButton>`，静态徽标 `<Badge>` 仅保留 `light | outline` 五色无尺寸/图标分支，交互胶囊 `<DataBadge>` 固定单一模式，分页 `<Pagination>` 仅保留精简翻页，`<Modal>` 专职固定三段式新建/编辑表单弹窗，消息通知与二次确认/倒计时确认统一由模态阻断背景的 `useToast()` `showToast / confirmToast` 承载且不设 `Alert` 或 `ConfirmModal`），**严禁为让组件“包罗万象”而堆砌多余的 `size`、`startIcon/endIcon` 或开关属性**，保持组件源码极简干净、全团队 UI 绝对统一。
 2. **封闭样式逃生口（不暴露 `className` / `style`）**：`src/components/` 下的所有标准组件统一通过 `Omit<..., "className" | "style">` 封闭外部样式覆盖（也不依赖 `clsx` / `tailwind-merge`），确保业务层无法篡改组件的颜色、圆角、字号与内边距；必要的排版诉求（如表格列对齐 `TableCell align="right"`、输入框密码显隐、父容器宽度伸缩）统一由组件固定语义属性或外层布局容器承载。
 3. **展示页高密度聚合呈现**：`*Showcase.tsx` 应保持极简克制，同一组件的常规变体与禁用状态优先聚合在同一张 `DemoCard` 中直观对比，不拆分零散卡片，不堆砌非必要的辅助元数据或说教说明。
 
-## 5. 公司级左侧导航菜单与页面壳层布局标准（Mandatory: Sidebar & Page Shell Standard）
+## 5. 企业级左侧导航菜单与页面壳层布局标准（Mandatory: Sidebar & Page Shell Standard）
 
-所有公司管理端与互联网工作台产品的左侧导航与外层页面壳层必须严格遵循以下固定契约，**禁止各项目自行拼装平铺长列表菜单、多开折叠树、大于两级的深层嵌套菜单，或重复堆砌页内大标题与超宽页面留白**：
+所有企业级管理端与互联网工作台产品的左侧导航与外层页面壳层必须严格遵循以下固定契约，**禁止各项目自行拼装平铺长列表菜单、多开折叠树、大于两级的深层嵌套菜单，或重复堆砌页内大标题与超宽页面留白**：
 
 1. **两级结构上限、图标层级与精炼命名**：
    - 仅允许 **一级直达项**（`path`，如“控制台”）与 **一级折叠分组 + 二级子项**（`subItems`），严禁出现三级及以上子菜单。
@@ -98,7 +98,7 @@
 
 ## 7. 多人协作 Git 同步与发版前确认规范（Mandatory: Pull Before Edit · Confirm Version Before Push）
 
-本项目为多人协作仓库，且推送到 `main` 分支后若 `package.json` 版本号有变化将由 GitHub Actions 自动发布到 npmjs.com（`@jackyaiwu/admin-portal`）：
+本项目为多人协作开源仓库，GitHub 默认分支为 `dev`，发布分支为 `main`；合并/推送到 `main` 分支后，GitHub Actions 会自动将 `main` 同步至 Gitee 镜像仓库，且若 `package.json` 版本号有变化将自动发布到 npmjs.com（`@jackyaiwu/admin-portal`）：
 
-1. **修改代码前先检查并拉取远程更新**：每次开始修改本项目代码之前，必须先执行 `git fetch origin` 检查 GitHub 远程 `origin/main` 是否有其他开发者的新提交；如有更新，先执行 `git pull` 同步到本地最新代码后再开始改动。
-2. **推送前必须确认是否递增版本号**：每次准备执行 `git push` 之前，必须先向用户确认本次推送是否需要更新 `package.json` 中的 `version`（例如 `patch` / `minor` / `major` 触发自动发包到 npmjs，或保持版本号不变仅同步代码），待用户确认后再执行推送。
+1. **修改代码前先检查并拉取远程更新**：每次开始修改本项目代码之前，必须先执行 `git fetch origin` 检查 GitHub 远程是否有其他开发者的新提交；如有更新，先执行 `git pull` 同步到本地最新代码后再开始改动。
+2. **推送前必须确认是否递增版本号**：每次准备执行 `git push` 之前，必须先向用户确认目标分支以及本次推送是否需要更新 `package.json` 中的 `version`（例如 `patch` / `minor` / `major` 触发自动发包到 npmjs，或保持版本号不变仅同步代码），待用户确认后再执行推送。

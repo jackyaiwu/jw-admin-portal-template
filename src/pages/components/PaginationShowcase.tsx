@@ -12,7 +12,7 @@ export default function PaginationShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="标准分页"
-        code={`import { Pagination } from "@/components";
+        code={`import { Pagination } from "@jackyaiwu/admin-portal";
 
 const [page, setPage] = useState(1);
 

@@ -55,7 +55,7 @@ export default function TransferShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="双栏权限分配穿梭框"
-        code={`import { Badge, DataButton, Transfer } from "@/components";
+        code={`import { Badge, DataButton, Transfer } from "@jackyaiwu/admin-portal";
 
 <Transfer
   availableItems={availableItems}

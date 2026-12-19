@@ -215,7 +215,7 @@ export default function SidebarShowcase(): React.ReactElement {
     <div className="space-y-5">
       <DemoCard
         title="标准两级手风琴左侧菜单"
-        code={`import { Sidebar, type SidebarNavItem } from "@/components";
+        code={`import { Sidebar, type SidebarNavItem } from "@jackyaiwu/admin-portal";
 
 const items: SidebarNavItem[] = [
   { id: "dashboard", name: "控制台", path: "/", icon: <DashboardIcon /> },

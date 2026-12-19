@@ -41,7 +41,7 @@ export default function ModalShowcase() {
     setMode("edit");
     setName("统一设计系统规范");
     setOwner("siyuan.chen@uiux.local");
-    setRemark("收敛全公司互联网产品统一组件与色彩字体标准。");
+    setRemark("收敛企业级互联网产品统一组件与色彩字体标准。");
     setErrors({});
     setIsOpen(true);
   };
@@ -79,7 +79,7 @@ export default function ModalShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="新建 / 编辑标准表单弹窗"
-        code={`import { Button, Input, Label, Modal, TextArea } from "@/components";
+        code={`import { Button, Input, Label, Modal, TextArea } from "@jackyaiwu/admin-portal";
 
 <Button variant="primary" onClick={openCreateModal}>新建项目</Button>
 <Button variant="outline" onClick={openEditModal}>编辑项目</Button>

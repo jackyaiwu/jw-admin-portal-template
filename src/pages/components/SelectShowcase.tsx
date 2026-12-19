@@ -33,7 +33,7 @@ export default function SelectShowcase() {
       <DemoCard
         title="单选与多选"
         code={`import { useState } from "react";
-import { Label, Select } from "@/components";
+import { Label, Select } from "@jackyaiwu/admin-portal";
 
 const initialTeams = ["design"];
 

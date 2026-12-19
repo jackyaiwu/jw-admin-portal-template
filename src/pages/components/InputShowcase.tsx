@@ -31,7 +31,7 @@ export default function InputShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="标准单行输入框"
-        code={`import { Button, Input, Label } from "@/components";
+        code={`import { Button, Input, Label } from "@jackyaiwu/admin-portal";
 
 {/* 基础文本与内置显隐的密码框 */}
 <Label htmlFor="demo-user">用户名</Label>

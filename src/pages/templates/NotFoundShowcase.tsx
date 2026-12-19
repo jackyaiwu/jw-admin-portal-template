@@ -12,7 +12,7 @@ export default function NotFoundShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="内嵌预览与全屏跳转"
-        code={`import { NotFound } from "@/components";
+        code={`import { NotFound } from "@jackyaiwu/admin-portal";
 
 {/* 1. 局部容器内嵌缺省态 */}
 <div className="rounded-xl border border-line overflow-hidden h-[340px]">

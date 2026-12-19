@@ -12,7 +12,7 @@ export default function ChoiceInputShowcase() {
       <DemoCard
         title="复选、单选与开关"
         code={`import { useState } from "react";
-import { ChoiceInput } from "@/components";
+import { ChoiceInput } from "@jackyaiwu/admin-portal";
 
 function NotificationSettings() {
   const [taskConfirmed, setTaskConfirmed] = useState(true);

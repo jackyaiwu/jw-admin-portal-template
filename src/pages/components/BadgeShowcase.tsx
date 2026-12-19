@@ -12,7 +12,7 @@ export default function BadgeShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="Badge 状态徽标"
-        code={`import { Badge } from "@/components";
+        code={`import { Badge } from "@jackyaiwu/admin-portal";
 
 {/* Light 柔光浅底 */}
 <Badge color="primary">进行中</Badge>
@@ -59,7 +59,7 @@ export default function BadgeShowcase() {
 
       <DemoCard
         title="DataBadge 数据交互胶囊"
-        code={`import { DataBadge } from "@/components";
+        code={`import { DataBadge } from "@jackyaiwu/admin-portal";
 
 <DataBadge onClick={() => {}}>12 个接口</DataBadge>
 <DataBadge onClick={() => {}}>3 个角色</DataBadge>`}

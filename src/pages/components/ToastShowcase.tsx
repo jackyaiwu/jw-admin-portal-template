@@ -12,8 +12,7 @@ export default function ToastShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="轻提示通知 (showToast)"
-        code={`import { Button } from "@/components";
-import { useToast } from "@/context/ToastContext";
+        code={`import { Button, useToast } from "@jackyaiwu/admin-portal";
 
 const { showToast } = useToast();
 
@@ -84,8 +83,7 @@ const { showToast } = useToast();
 
       <DemoCard
         title="操作确认与倒计时锁定确认 (confirmToast)"
-        code={`import { Button } from "@/components";
-import { useToast } from "@/context/ToastContext";
+        code={`import { Button, useToast } from "@jackyaiwu/admin-portal";
 
 const { confirmToast, showToast } = useToast();
 

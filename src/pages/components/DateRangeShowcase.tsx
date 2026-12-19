@@ -25,7 +25,7 @@ export default function DateRangeShowcase() {
       <DemoCard
         title="起止日期"
         code={`import { useState } from "react";
-import { DateRange, Label } from "@/components";
+import { DateRange, Label } from "@jackyaiwu/admin-portal";
 
 const initialRange = { start: "2026-01-01", end: "2026-01-31" };
 

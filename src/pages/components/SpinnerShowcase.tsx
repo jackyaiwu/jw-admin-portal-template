@@ -12,7 +12,7 @@ export default function SpinnerShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="标准加载器"
-        code={`import { Button, Spinner } from "@/components";
+        code={`import { Button, Spinner } from "@jackyaiwu/admin-portal";
 
 <Button variant="outline" onClick={() => setLoading((v) => !v)}>
   {loading ? "模拟加载完成" : "触发加载态"}

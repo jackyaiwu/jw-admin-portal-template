@@ -182,7 +182,7 @@ export default function TableShowcase() {
 import {
   TableContainer, Table, TableHeader, TableBody, TableRow, TableCell,
   Badge, DataBadge, DataButton, type TableSelection,
-} from "@/components";
+} from "@jackyaiwu/admin-portal";
 
 function MemberTables() {
   const [selectedKeys, setSelectedKeys] = useState<string[]>([]);

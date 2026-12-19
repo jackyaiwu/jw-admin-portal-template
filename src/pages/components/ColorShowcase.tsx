@@ -308,7 +308,7 @@ export default function ColorShowcase() {
 
       <DemoCard
         title="状态反馈色"
-        code={`import { Badge, Button, DataButton } from "@/components";
+        code={`import { Badge, Button, DataButton } from "@jackyaiwu/admin-portal";
 
 {/* 自定义状态块固定柔底三件套 */}
 className="bg-success-soft border border-success-border text-success-ink"

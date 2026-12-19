@@ -12,7 +12,7 @@ export default function ButtonShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="Button 标准按钮"
-        code={`import { Button } from "@/components";
+        code={`import { Button } from "@jackyaiwu/admin-portal";
 
 <Button variant="primary">主要按钮</Button>
 <Button variant="outline">次要按钮</Button>
@@ -66,7 +66,7 @@ export default function ButtonShowcase() {
 
       <DemoCard
         title="DataButton 数据操作按钮"
-        code={`import { DataButton } from "@/components";
+        code={`import { DataButton } from "@jackyaiwu/admin-portal";
 
 <DataButton color="primary">编辑</DataButton>
 <DataButton color="neutral">详情</DataButton>

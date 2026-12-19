@@ -19,7 +19,7 @@ export default function TextAreaShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="标准多行文本域"
-        code={`import { Label, TextArea } from "@/components";
+        code={`import { Label, TextArea } from "@jackyaiwu/admin-portal";
 
 {/* 基础自适应增高文本域 */}
 <Label htmlFor="demo-textarea-basic" required>系统提示词</Label>

@@ -12,7 +12,7 @@ export default function SliderShowcase() {
       <DemoCard
         title="数值滑块"
         code={`import { useState } from "react";
-import { Label, Slider } from "@/components";
+import { Label, Slider } from "@jackyaiwu/admin-portal";
 
 function SliderExample() {
   const [volume, setVolume] = useState(50);

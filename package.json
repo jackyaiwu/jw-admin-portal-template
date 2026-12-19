@@ -1,8 +1,30 @@
 {
   "name": "@jackyaiwu/admin-portal",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "type": "module",
-  "description": "Opinionated React 19 + Tailwind CSS v4 UI/UX component library and AppShell",
+  "description": "Opinionated enterprise React 19 + Tailwind CSS v4 UI/UX component library and AppShell",
+  "license": "MIT",
+  "author": "Jacky Wu, Devin You",
+  "contributors": [
+    "Jacky Wu",
+    "Devin You"
+  ],
+  "keywords": [
+    "react",
+    "react-19",
+    "tailwindcss",
+    "tailwindcss-v4",
+    "admin",
+    "portal",
+    "ui",
+    "components",
+    "design-system",
+    "typescript"
+  ],
+  "homepage": "https://github.com/jackyaiwu/jw-admin-portal-template#readme",
+  "bugs": {
+    "url": "https://github.com/jackyaiwu/jw-admin-portal-template/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jackyaiwu/jw-admin-portal-template.git"
