@@ -71,6 +71,12 @@ export const NAV_GROUPS: NavMenuGroup[] = [
         path: "/components/spinner",
         description: "统一标准尺寸旋转加载指示器",
       },
+      {
+        id: "tabs",
+        name: "Tabs 标签页",
+        path: "/components/tabs",
+        description: "一体化白底卡片顶栏标签切换容器与面板 (Tabs / TabPanel)",
+      },
     ],
   },
   {

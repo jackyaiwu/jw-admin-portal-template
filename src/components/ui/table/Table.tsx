@@ -171,6 +171,7 @@ export const TableContainer: React.FC<TableContainerProps> = ({
   return (
     <div
       ref={ref}
+      data-slot="table-container"
       className="@container overflow-hidden rounded-xl border border-line bg-surface shadow-theme-xs"
       {...rest}
     >

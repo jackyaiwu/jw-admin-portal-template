@@ -178,7 +178,7 @@ src/
 ├── components/           # 标准通用组件源码（封闭外部 className/style）
 │   ├── index.ts          # 组件统一出口 (barrel export)
 │   ├── layout/           # AppShell（内置侧栏、56px 顶栏、用户菜单、移动端抽屉与标准边距）
-│   ├── ui/               # Badge & DataBadge / Button & DataButton / Modal / Pagination / Sidebar / Spinner / Table / Transfer
+│   ├── ui/               # Badge & DataBadge / Button & DataButton / Modal / Pagination / Sidebar / Spinner / Table / Tabs & TabPanel / Transfer
 │   ├── form/             # Label / Input / TextArea / Select / ChoiceInput / DateRange / Slider
 │   └── common/           # NotFound / PageMeta / ScrollToTop
 ├── context/

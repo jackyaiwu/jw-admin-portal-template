@@ -118,6 +118,12 @@ const SUB_ITEM_ICONS: Record<string, React.ReactNode> = {
       />
     </svg>
   ),
+  tabs: (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" strokeWidth={1.8} />
+      <path strokeLinecap="round" strokeWidth={1.8} d="M3 10h18M9.5 5v5M15.5 5v5" />
+    </svg>
+  ),
   input: (
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <rect x="3" y="7" width="18" height="10" rx="2" strokeWidth={1.8} />

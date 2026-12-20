@@ -38,6 +38,9 @@ export type {
 export { default as Spinner } from "./ui/spinner/Spinner";
 export type { SpinnerProps } from "./ui/spinner/Spinner";
 
+export { Tabs, TabPanel } from "./ui/tabs/Tabs";
+export type { TabsProps, TabPanelProps, TabItem } from "./ui/tabs/Tabs";
+
 export {
   Table,
   TableContainer,

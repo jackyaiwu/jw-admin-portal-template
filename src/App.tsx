@@ -12,6 +12,7 @@ import SidebarShowcase from "./pages/components/SidebarShowcase";
 import ButtonShowcase from "./pages/components/ButtonShowcase";
 import BadgeShowcase from "./pages/components/BadgeShowcase";
 import SpinnerShowcase from "./pages/components/SpinnerShowcase";
+import TabsShowcase from "./pages/components/TabsShowcase";
 import InputShowcase from "./pages/components/InputShowcase";
 import TextAreaShowcase from "./pages/components/TextAreaShowcase";
 import SelectShowcase from "./pages/components/SelectShowcase";
@@ -50,6 +51,7 @@ export default function App() {
               <Route path="/components/button" element={<ButtonShowcase />} />
               <Route path="/components/badge" element={<BadgeShowcase />} />
               <Route path="/components/spinner" element={<SpinnerShowcase />} />
+              <Route path="/components/tabs" element={<TabsShowcase />} />
 
               {/* 表单控件 */}
               <Route path="/components/input" element={<InputShowcase />} />
