@@ -529,7 +529,7 @@ progress.loading-spinner:indeterminate {
   }
 }
 
-/* Single-standard Page Tabs: scroll edge-fade + CSS Anchor Positioning underline */
+/* Single-standard Page Tabs: scroll edge-fade + connected folder-tab cutout */
 @property --tabs-fade-start {
   syntax: "<length>";
   inherits: false;
@@ -561,10 +561,10 @@ progress.loading-spinner:indeterminate {
   --_tabs-fade-end-pos: 100%;
 
   position: relative;
+  z-index: 10;
   display: flex;
-  align-items: stretch;
+  align-items: flex-end;
   gap: 0.25rem;
-  margin-inline-start: -0.75rem;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: inline proximity;
@@ -634,56 +634,17 @@ progress.loading-spinner:indeterminate {
   user-select: none;
 }
 
-@supports (anchor-scope: --tabs-active) and (position-anchor: --tabs-active) {
-  .tabs-scroller {
-    anchor-scope: --tabs-active;
-  }
-
-  .tabs-scroller > [role="tab"][aria-selected="true"] {
-    anchor-name: --tabs-active;
-  }
-
-  .tabs-scroller::before {
-    content: "";
-    position: absolute;
-    position-anchor: --tabs-active;
-    inset-block-end: 0;
-    inset-inline-start: calc(anchor(self-start) + 0.75rem);
-    inset-inline-end: calc(anchor(self-end) + 0.75rem);
-    block-size: 2px;
-    border-radius: 2px 2px 0 0;
-    background-color: var(--color-brand);
-    pointer-events: none;
-    z-index: 2;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .tabs-scroller::before {
-      transition: inset 200ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-  }
-
-  @media (forced-colors: active) {
-    .tabs-scroller::before {
-      background-color: CanvasText;
-    }
-  }
-}
-
-@supports not ((anchor-scope: --tabs-active) and (position-anchor: --tabs-active)) {
-  .tabs-scroller > [role="tab"][aria-selected="true"]::after {
-    content: "";
-    position: absolute;
-    inset: auto 0.75rem 0;
-    border-block-end: 2px solid var(--color-brand);
-  }
-}
-
-/* Dissolve outer card chrome when TableContainer sits directly inside TabPanel */
+/* Dissolve outer card chrome when TableContainer sits directly inside TabPanel,
+   keeping a pure-white top collar so the active tab connects seamlessly into white surface */
 .tabs-panel > [data-slot="table-container"] {
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  padding-block-start: 0.75rem;
+}
+
+.tabs-panel > [data-slot="table-container"] thead th {
+  border-block-start: 1px solid var(--color-line-subtle);
 }
 
 @utility custom-scrollbar {

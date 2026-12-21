@@ -45,9 +45,10 @@ export default function App() {
               <Route index path="/" element={<OverviewPage />} />
               <Route path="/foundation/color" element={<ColorShowcase />} />
               <Route path="/foundation/typography" element={<TypographyShowcase />} />
-              <Route path="/foundation/sidebar" element={<SidebarShowcase />} />
+              <Route path="/foundation/sidebar" element={<Navigate to="/components/sidebar" replace />} />
 
               {/* 基础组件 */}
+              <Route path="/components/sidebar" element={<SidebarShowcase />} />
               <Route path="/components/button" element={<ButtonShowcase />} />
               <Route path="/components/badge" element={<BadgeShowcase />} />
               <Route path="/components/spinner" element={<SpinnerShowcase />} />

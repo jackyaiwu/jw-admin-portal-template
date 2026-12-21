@@ -3,28 +3,48 @@ import { Sidebar, type SidebarNavItem } from "../../components";
 import { DemoCard, PropsTable } from "../../showcase/ShowcaseComponents";
 
 const SUB_ICONS = {
-  model: (
+  trend: (
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth={1.8}
-        d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 9l8-4.5M12 12v9M12 12L4 7.5"
+        d="M4 17l5-5 3.5 3.5L20 8m0 0h-5m5 0v5"
       />
     </svg>
   ),
-  bot: (
+  report: (
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <rect x="4" y="7" width="16" height="12" rx="2.5" strokeWidth={1.8} />
-      <path strokeLinecap="round" strokeWidth={1.8} d="M12 3v4M9 12h.01M15 12h.01M9 15.5h6" />
+      <rect x="4" y="4" width="16" height="16" rx="2" strokeWidth={1.8} />
+      <path strokeLinecap="round" strokeWidth={1.8} d="M8 15v-3m4 3V9m4 6v-5" />
     </svg>
   ),
-  tune: (
+  article: (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <rect x="5" y="3.5" width="14" height="17" rx="2" strokeWidth={1.8} />
+      <path strokeLinecap="round" strokeWidth={1.8} d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4.5" />
+    </svg>
+  ),
+  tag: (
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path
         strokeLinecap="round"
+        strokeLinejoin="round"
         strokeWidth={1.8}
-        d="M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4"
+        d="M7 7h5.5L19 13.5 13.5 19 7 12.5V7z"
+      />
+      <circle cx="10" cy="10" r="1" fill="currentColor" />
+    </svg>
+  ),
+  media: (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="14" rx="2" strokeWidth={1.8} />
+      <circle cx="9" cy="10" r="1.5" strokeWidth={1.8} />
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth={1.8}
+        d="M5 17l4.5-4 3.5 3 3-2.5 3.5 3.5"
       />
     </svg>
   ),
@@ -35,15 +55,6 @@ const SUB_ICONS = {
         strokeLinecap="round"
         strokeWidth={1.8}
         d="M3.5 18.5a5.5 5.5 0 0111 0M16 6.5a2.5 2.5 0 010 5M17.5 18.5a4.5 4.5 0 00-3-4.2"
-      />
-    </svg>
-  ),
-  list: (
-    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeWidth={1.8}
-        d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01"
       />
     </svg>
   ),
@@ -60,8 +71,20 @@ const SUB_ICONS = {
   ),
   audit: (
     <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <rect x="5" y="3.5" width="14" height="17" rx="2" strokeWidth={1.8} />
-      <path strokeLinecap="round" strokeWidth={1.8} d="M8.5 8.5h7M8.5 12.5h7M8.5 16.5h4" />
+      <path
+        strokeLinecap="round"
+        strokeWidth={1.8}
+        d="M8 7h12M8 12h12M8 17h12M4 7h.01M4 12h.01M4 17h.01"
+      />
+    </svg>
+  ),
+  tune: (
+    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        strokeLinecap="round"
+        strokeWidth={1.8}
+        d="M4 7h10M18 7h2M4 17h4M12 17h8M14 5v4M8 15v4"
+      />
     </svg>
   ),
   dict: (
@@ -93,40 +116,40 @@ const DEMO_NAV_ITEMS: SidebarNavItem[] = [
     ),
   },
   {
-    id: "agents",
-    name: "智能体",
+    id: "analytics",
+    name: "数据中心",
     icon: (
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={1.8}
-          d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5"
+          d="M4 19h16M7 16V10m5 6V6m5 10v-4"
         />
       </svg>
     ),
     subItems: [
-      { id: "models", name: "模型管理", icon: SUB_ICONS.model, path: "/agents/models" },
-      { id: "agent-list", name: "智能体管理", icon: SUB_ICONS.bot, path: "/agents/list" },
+      { id: "overview", name: "数据概览", icon: SUB_ICONS.trend, path: "/analytics/overview" },
+      { id: "reports", name: "统计报表", icon: SUB_ICONS.report, path: "/analytics/reports" },
     ],
   },
   {
-    id: "recordings",
-    name: "录音管理",
+    id: "content",
+    name: "内容管理",
     icon: (
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
           strokeLinecap="round"
           strokeLinejoin="round"
           strokeWidth={1.8}
-          d="M12 18.75a6 6 0 006-6v-1.5m-6 7.5a6 6 0 01-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 01-3-3V4.5a3 3 0 116 0v8.25a3 3 0 01-3 3z"
+          d="M3.75 6.75A2.25 2.25 0 016 4.5h3.879a1.5 1.5 0 011.06.44l1.122 1.12a1.5 1.5 0 001.06.44H18a2.25 2.25 0 012.25 2.25v8.5A2.25 2.25 0 0118 19.5H6a2.25 2.25 0 01-2.25-2.25v-10.5z"
         />
       </svg>
     ),
     subItems: [
-      { id: "rec-config", name: "智能体配置", icon: SUB_ICONS.tune, path: "/recordings/configs" },
-      { id: "rec-users", name: "用户明细", icon: SUB_ICONS.users, path: "/recordings/users" },
-      { id: "rec-usage", name: "使用明细", icon: SUB_ICONS.list, path: "/recordings/usage" },
+      { id: "articles", name: "文章管理", icon: SUB_ICONS.article, path: "/content/articles" },
+      { id: "categories", name: "分类标签", icon: SUB_ICONS.tag, path: "/content/categories" },
+      { id: "media", name: "素材中心", icon: SUB_ICONS.media, path: "/content/media" },
     ],
   },
   {
@@ -143,14 +166,14 @@ const DEMO_NAV_ITEMS: SidebarNavItem[] = [
       </svg>
     ),
     subItems: [
-      { id: "roles", name: "角色管理", icon: SUB_ICONS.role, path: "/rbac/roles" },
       { id: "users", name: "用户管理", icon: SUB_ICONS.users, path: "/rbac/users" },
+      { id: "roles", name: "角色管理", icon: SUB_ICONS.role, path: "/rbac/roles" },
       { id: "audit", name: "审计日志", icon: SUB_ICONS.audit, path: "/rbac/audit" },
     ],
   },
   {
     id: "system",
-    name: "系统管理",
+    name: "系统设置",
     icon: (
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
@@ -198,7 +221,7 @@ const STANDARD_RULES: { label: string; detail: string }[] = [
 ];
 
 export default function SidebarShowcase(): React.ReactElement {
-  const [activePath, setActivePath] = useState<string>("/agents/list");
+  const [activePath, setActivePath] = useState<string>("/analytics/overview");
   const [isExpanded, setIsExpanded] = useState<boolean>(true);
   const [isHovered, setIsHovered] = useState<boolean>(false);
 
@@ -220,28 +243,38 @@ export default function SidebarShowcase(): React.ReactElement {
 const items: SidebarNavItem[] = [
   { id: "dashboard", name: "控制台", path: "/", icon: <DashboardIcon /> },
   {
-    id: "agents",
-    name: "智能体",
-    icon: <AgentIcon />,
+    id: "analytics",
+    name: "数据中心",
+    icon: <ChartIcon />,
     subItems: [
-      { id: "models", name: "模型管理", icon: <ModelIcon />, path: "/agents/models" },
-      { id: "agent-list", name: "智能体管理", icon: <BotIcon />, path: "/agents/list" },
+      { id: "overview", name: "数据概览", icon: <TrendIcon />, path: "/analytics/overview" },
+      { id: "reports", name: "统计报表", icon: <ReportIcon />, path: "/analytics/reports" },
     ],
   },
   {
-    id: "recordings",
-    name: "录音管理",
-    icon: <MicIcon />,
+    id: "content",
+    name: "内容管理",
+    icon: <FolderIcon />,
     subItems: [
-      { id: "rec-config", name: "智能体配置", icon: <TuneIcon />, path: "/recordings/configs" },
-      { id: "rec-users", name: "用户明细", icon: <UsersIcon />, path: "/recordings/users" },
-      { id: "rec-usage", name: "使用明细", icon: <ListIcon />, path: "/recordings/usage" },
+      { id: "articles", name: "文章管理", icon: <ArticleIcon />, path: "/content/articles" },
+      { id: "categories", name: "分类标签", icon: <TagIcon />, path: "/content/categories" },
+      { id: "media", name: "素材中心", icon: <MediaIcon />, path: "/content/media" },
+    ],
+  },
+  {
+    id: "rbac",
+    name: "权限管理",
+    icon: <ShieldIcon />,
+    subItems: [
+      { id: "users", name: "用户管理", icon: <UsersIcon />, path: "/rbac/users" },
+      { id: "roles", name: "角色管理", icon: <RoleIcon />, path: "/rbac/roles" },
+      { id: "audit", name: "审计日志", icon: <AuditIcon />, path: "/rbac/audit" },
     ],
   },
 ];
 
 <Sidebar
-  brandName="VoiceAI"
+  brandName="Admin Portal"
   logoSrc="/logo.svg"
   items={items}
   activePath={pathname}
@@ -253,7 +286,7 @@ const items: SidebarNavItem[] = [
         <div className="flex h-[440px] overflow-hidden rounded-xl border border-line bg-canvas">
           <Sidebar
             embedded
-            brandName="VoiceAI"
+            brandName="Admin Portal"
             logoSrc="/logo.svg"
             items={DEMO_NAV_ITEMS}
             activePath={activePath}
