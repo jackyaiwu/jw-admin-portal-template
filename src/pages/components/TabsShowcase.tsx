@@ -131,7 +131,7 @@ export default function TabsShowcase() {
     <div className="space-y-5">
       <DemoCard
         title="标准页面卡片标签页 (Tabs & TabPanel)"
-        description="自带一体化白底圆角卡片容器、贯穿亮天蓝分割线与凸起断线连通激活态；右侧操作区通过 actions 插槽按需放入搜索框与主按钮，新建/编辑表单由 Modal 模态阻断承载。"
+        description="自带一体化白底圆角卡片容器、1px 浅银灰细分割线与三边亮天蓝描边开口连通激活态；右侧操作区通过 actions 插槽按需放入搜索框与主按钮，新建/编辑表单由 Modal 模态阻断承载。"
         code={`import { useState } from "react";
 import {
   Button,

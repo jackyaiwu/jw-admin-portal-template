@@ -195,7 +195,7 @@ export const Tabs: React.FC<TabsProps> = ({
         <div className="relative bg-surface px-4 pt-2.5 sm:px-5">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 border-b-2 border-brand"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 border-b border-line"
           />
           <div className="flex min-w-0 flex-col-reverse gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
             <div
@@ -228,7 +228,7 @@ export const Tabs: React.FC<TabsProps> = ({
                     className={`group relative inline-flex flex-none snap-start items-center justify-center rounded-t-xl border-x-2 border-t-2 border-b-0 px-4 text-body whitespace-nowrap transition-colors focus-visible:outline-none ${
                       isSelected
                         ? "mb-0 border-brand bg-surface pt-2 pb-2.5 font-semibold text-brand-ink"
-                        : "mb-[2px] border-transparent py-1.5 font-medium text-ink-muted hover:bg-surface-muted hover:text-ink"
+                        : "mb-px border-transparent py-1.5 font-medium text-ink-muted hover:bg-surface-muted hover:text-ink"
                     }`}
                   >
                     <span className="inline-flex items-center rounded-md px-1 -mx-1 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-brand">
