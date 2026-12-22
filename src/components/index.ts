@@ -23,7 +23,7 @@ export type {
 } from "./ui/button/DataButton";
 
 export { Modal } from "./ui/modal/Modal";
-export type { ModalProps } from "./ui/modal/Modal";
+export type { ModalProps, ModalWidth } from "./ui/modal/Modal";
 
 export { default as Pagination } from "./ui/pagination/Pagination";
 export type { PaginationProps } from "./ui/pagination/Pagination";

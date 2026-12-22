@@ -171,6 +171,11 @@
     overscroll-behavior: contain;
   }
 
+  /* Let TableContainer intrinsic width bubble up when placed inside an auto-width Modal */
+  dialog[data-modal-width="auto"] [data-slot="table-container"] {
+    container-type: normal;
+  }
+
   dialog::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
@@ -296,6 +301,7 @@ progress.loading-spinner:indeterminate {
 /* Auto-sizing textarea progressive enhancement */
 .textarea-auto-resize {
   field-sizing: content;
+  contain: inline-size;
   height: auto;
   width: 100%;
 }
