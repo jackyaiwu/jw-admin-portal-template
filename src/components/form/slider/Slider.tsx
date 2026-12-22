@@ -36,14 +36,15 @@ export default function Slider({
   const describedBy = [ariaDescribedBy, hintId].filter(Boolean).join(" ") || undefined;
   const invalid = error || ariaInvalid;
   const isInvalid = invalid === true || invalid === "true";
+  const isSuccess = success && !isInvalid;
   const stateClass = isInvalid
-    ? "enabled:accent-danger focus-visible:outline-danger"
-    : success
-      ? "enabled:accent-success focus-visible:outline-success"
+    ? "focus-visible:outline-danger"
+    : isSuccess
+      ? "focus-visible:outline-success-ink"
       : "focus-visible:outline-brand";
   const hintColor = isInvalid
     ? "text-danger-ink"
-    : success
+    : isSuccess
       ? "text-success-ink"
       : "text-ink-muted";
 
@@ -54,8 +55,9 @@ export default function Slider({
         id={sliderId}
         type="range"
         aria-invalid={invalid}
+        data-success={isSuccess || undefined}
         aria-describedby={describedBy}
-        className={`block min-h-9 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-75 pointer-coarse:min-h-11 ${stateClass}`}
+        className={`form-slider block min-h-9 w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-75 pointer-coarse:min-h-11 ${stateClass}`}
       />
       {hint && (
         <p id={hintId} className={`mt-1.5 text-caption ${hintColor}`}>

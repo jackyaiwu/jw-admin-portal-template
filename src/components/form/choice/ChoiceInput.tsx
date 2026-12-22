@@ -34,14 +34,15 @@ export function ChoiceInput({
   const describedBy = [ariaDescribedBy, hintId].filter(Boolean).join(" ") || undefined;
   const invalid = error || ariaInvalid;
   const isInvalid = invalid === true || invalid === "true";
-  const stateClass = isInvalid
+  const isSuccess = !isInvalid && success;
+  const stateClass = isInvalid && isSwitch
     ? "enabled:outline-1 enabled:outline-danger enabled:focus-visible:outline-2"
-    : success
+    : isSuccess && isSwitch
       ? "enabled:outline-1 enabled:outline-success enabled:focus-visible:outline-2"
       : "focus-visible:outline-brand";
   const hintColor = isInvalid
     ? "text-danger-ink"
-    : success
+    : isSuccess
       ? "text-success-ink"
       : "text-ink-muted";
 
@@ -58,6 +59,7 @@ export function ChoiceInput({
           type={isSwitch ? "checkbox" : type}
           role={isSwitch && !supportsNativeSwitch ? "switch" : undefined}
           aria-invalid={invalid}
+          data-success={isSuccess || undefined}
           aria-describedby={describedBy}
           className={`${isSwitch ? "form-switch" : "form-choice-input size-4"} shrink-0 cursor-inherit focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60 ${stateClass}`}
         />

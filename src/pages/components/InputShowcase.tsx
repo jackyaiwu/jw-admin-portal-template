@@ -40,6 +40,16 @@ export default function InputShowcase() {
 <Label htmlFor="demo-pwd">密码</Label>
 <Input id="demo-pwd" type="password" placeholder="请输入密码" value={password} onChange={(e) => setPassword(e.target.value)} />
 
+<Label htmlFor="demo-date">预约日期</Label>
+<Input
+  id="demo-date"
+  type="date"
+  min="2026-12-01"
+  max="2026-12-31"
+  defaultValue="2026-12-22"
+  hint="可选 2026-12-01 至 2026-12-31"
+/>
+
 {/* 输入框与标准按钮并排等高组合 */}
 <div className="flex items-start gap-2">
   <div className="flex-1">
@@ -61,7 +71,7 @@ export default function InputShowcase() {
 <Input value="系统内置标识不可修改" disabled hint="只读锁定" />`}
       >
         <div className="space-y-5">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             <div>
               <Label htmlFor="demo-user">用户名</Label>
               <Input
@@ -81,7 +91,18 @@ export default function InputShowcase() {
                 onChange={(e) => setPassword(e.target.value)}
               />
             </div>
-            <div className="md:col-span-2">
+            <div>
+              <Label htmlFor="demo-date">预约日期</Label>
+              <Input
+                id="demo-date"
+                type="date"
+                min="2026-12-01"
+                max="2026-12-31"
+                defaultValue="2026-12-22"
+                hint="可选 2026-12-01 至 2026-12-31"
+              />
+            </div>
+            <div className="md:col-span-3">
               <Label htmlFor="demo-search">输入框与按钮并排组合</Label>
               <div className="flex items-start gap-2">
                 <div className="flex-1">
@@ -154,6 +175,7 @@ export default function InputShowcase() {
         rows={[
           { name: "type", type: '"text" | "number" | "email" | "password" | "date" | string', defaultValue: '"text"', description: "输入框原生类型" },
           { name: "value", type: "string | number", description: "受控输入值" },
+          { name: "min / max", type: "string | number", description: "允许的最小值和最大值，包含边界。日期使用 YYYY-MM-DD，可只设置一侧" },
           { name: "onChange", type: "(e: ChangeEvent<HTMLInputElement>) => void", description: "值变更回调" },
           { name: "placeholder", type: "string", description: "占位提示文本" },
           { name: "success / error / disabled", type: "boolean", defaultValue: "false", description: "校验与禁用状态" },

@@ -226,7 +226,7 @@ export function Transfer<T>({
               checked={isAllLeftChecked}
               onChange={handleToggleAllLeft}
               disabled={disabled || filteredAvailable.length === 0}
-              className="h-4 w-4 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 disabled:cursor-not-allowed"
+              className="form-choice-input size-4 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed"
             />
             <span>{leftTitle}</span>
             <span className="px-2 py-0.5 rounded-full text-caption font-medium tabular-nums bg-surface border border-line-strong text-ink-secondary">
@@ -269,7 +269,7 @@ export function Transfer<T>({
                     checked={isChecked}
                     disabled={disabled}
                     onChange={() => toggleLeftItem(key)}
-                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 disabled:cursor-not-allowed"
+                    className="form-choice-input mt-0.5 size-4 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed"
                   />
                   <div className="flex-1 min-w-0 text-left">
                     {renderItem(item, "left")}
@@ -323,7 +323,7 @@ export function Transfer<T>({
               checked={isAllRightChecked}
               onChange={handleToggleAllRight}
               disabled={disabled || filteredSelected.length === 0}
-              className="h-4 w-4 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 disabled:cursor-not-allowed"
+              className="form-choice-input size-4 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed"
             />
             <span>{rightTitle}</span>
             <span className="px-2 py-0.5 rounded-full text-caption font-semibold tabular-nums bg-brand text-white">
@@ -369,7 +369,7 @@ export function Transfer<T>({
                       checked={isChecked}
                       disabled={disabled}
                       onChange={() => toggleRightItem(key)}
-                      className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30 disabled:cursor-not-allowed"
+                      className="form-choice-input mt-0.5 size-4 shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:cursor-not-allowed"
                     />
                     <div className="flex-1 min-w-0 text-left">
                       {renderItem(item, "right")}

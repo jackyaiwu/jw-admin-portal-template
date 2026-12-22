@@ -128,7 +128,7 @@ export default function Select(props: SelectProps) {
     const { id, type, options, success, error, hint, ...selectProps } = props;
     return (
       <div className="min-w-0">
-        <div className="relative">
+        <div className="relative grid">
           <select
             {...selectProps}
             {...validationAttributes}

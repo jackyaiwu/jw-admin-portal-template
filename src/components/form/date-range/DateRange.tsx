@@ -38,7 +38,7 @@ export default function DateRange({
   return (
     <fieldset
       disabled={disabled}
-      className="@container min-w-0 pointer-coarse:[&_input]:min-h-11"
+      className="@container min-w-0"
     >
       <div className="grid gap-3 @sm:grid-cols-2">
         <div className="min-w-0">
