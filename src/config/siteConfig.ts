@@ -41,18 +41,18 @@ export const NAV_GROUPS: NavMenuGroup[] = [
         path: "/foundation/typography",
         description: "系统字体栈、7 档场景字阶与 3 档字重规范",
       },
-      {
-        id: "sidebar",
-        name: "Sidebar 菜单标准",
-        path: "/foundation/sidebar",
-        description: "两级手风琴折叠左侧菜单、折叠窄栏与无障碍抽屉规范",
-      },
     ],
   },
   {
     id: "basic",
     group: "基础组件",
     items: [
+      {
+        id: "sidebar",
+        name: "Sidebar 侧边栏",
+        path: "/components/sidebar",
+        description: "两级手风琴折叠左侧菜单、折叠窄栏与无障碍抽屉组件",
+      },
       {
         id: "button",
         name: "Button 按钮",

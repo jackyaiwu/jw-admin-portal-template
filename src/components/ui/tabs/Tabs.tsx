@@ -192,8 +192,12 @@ export const Tabs: React.FC<TabsProps> = ({
         className="overflow-hidden rounded-2xl border border-line bg-surface shadow-theme-xs"
         {...rest}
       >
-        <div className="border-b border-line bg-surface px-5">
-          <div className="flex min-h-[54px] min-w-0 flex-wrap items-stretch justify-between gap-x-4 sm:flex-nowrap">
+        <div className="relative bg-surface px-4 pt-2.5 sm:px-5">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 border-b border-line"
+          />
+          <div className="flex min-w-0 flex-col-reverse gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
             <div
               ref={scrollerRef}
               role="tablist"
@@ -221,17 +225,13 @@ export const Tabs: React.FC<TabsProps> = ({
                     aria-selected={isSelected}
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => selectTab(item.value, false)}
-                    className={`group relative inline-flex flex-none snap-start items-center justify-center px-0.5 text-body whitespace-nowrap transition-colors focus-visible:outline-none ${
+                    className={`group relative inline-flex flex-none snap-start items-center justify-center rounded-t-xl border-x-2 border-t-2 border-b-0 px-4 text-body whitespace-nowrap transition-colors focus-visible:outline-none ${
                       isSelected
-                        ? "font-semibold text-brand-ink"
-                        : "font-medium text-ink-muted hover:text-ink"
+                        ? "mb-0 border-brand bg-surface pt-2 pb-2.5 font-semibold text-brand-ink"
+                        : "mb-px border-transparent py-1.5 font-medium text-ink-muted hover:bg-surface-muted hover:text-ink"
                     }`}
                   >
-                    <span
-                      className={`inline-flex min-h-[34px] items-center rounded-lg px-2.5 py-1 transition-colors group-focus-visible:outline-2 group-focus-visible:outline-offset-1 group-focus-visible:outline-brand ${
-                        isSelected ? "" : "group-hover:bg-surface-muted"
-                      }`}
-                    >
+                    <span className="inline-flex items-center rounded-md px-1 -mx-1 group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-brand">
                       <span
                         className="tabs-label-reserve"
                         data-text={item.label}
@@ -245,7 +245,7 @@ export const Tabs: React.FC<TabsProps> = ({
             </div>
 
             {actions !== undefined && actions !== null && (
-              <div className="flex w-full shrink-0 items-center justify-end gap-2.5 pt-0 pb-3 sm:w-auto sm:py-[13px]">
+              <div className="relative z-10 flex w-full shrink-0 items-center justify-end gap-2.5 pt-0.5 sm:w-auto sm:pt-0 sm:pb-2.5">
                 {actions}
               </div>
             )}
