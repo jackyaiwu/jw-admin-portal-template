@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    tags:
+      - "v*"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +26,7 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Push main branch to Gitee (SSH 443 with port 22 fallback)
+      - name: Push main branch and tags to Gitee (SSH 443 with port 22 fallback)
         env:
           SSH_PRIVATE_KEY: ${{ secrets.GITEE_SYNC_SSH_KEY }}
           TARGET_REPO: ${{ vars.GITEE_SYNC_REPO || 'jackyaiwu/jw-admin-portal-template' }}
@@ -41,18 +43,20 @@ jobs:
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
 
+          git fetch --tags --force origin
           git remote add gitee-443 "ssh://git@ssh.gitee.com:443/${TARGET_REPO}.git"
           git remote add gitee-22 "git@gitee.com:${TARGET_REPO}.git"
 
           push_with_retry() {
-            local refspec="$1"
+            local label="$1"
+            shift
             for attempt in 1 2 3; do
-              echo "Pushing $refspec via ssh.gitee.com:443 (attempt $attempt)..."
-              if git push --force --progress gitee-443 "$refspec"; then
+              echo "Pushing $label via ssh.gitee.com:443 (attempt $attempt)..."
+              if git push --force --progress gitee-443 "$@"; then
                 return 0
               fi
               echo "Port 443 failed, falling back to gitee.com:22 (attempt $attempt)..."
-              if git push --force --progress gitee-22 "$refspec"; then
+              if git push --force --progress gitee-22 "$@"; then
                 return 0
               fi
               sleep 5
@@ -60,4 +64,5 @@ jobs:
             return 1
           }
 
-          push_with_retry "HEAD:refs/heads/main"
+          push_with_retry "main branch" "HEAD:refs/heads/main"
+          push_with_retry "version tags" --tags

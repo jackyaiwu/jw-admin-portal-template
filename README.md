@@ -208,9 +208,12 @@ src/
 
 ---
 
-## 三、分支策略与开源协议
+## 三、开源仓库、分支策略与协议
 
+- **仓库地址**：
+  - GitHub 主仓库：https://github.com/jackyaiwu/jw-admin-portal-template
+  - Gitee 国内镜像：https://gitee.com/jackyaiwu/jw-admin-portal-template
 - **分支策略**：GitHub 仓库默认分支为 `dev`（日常开发与 PR 合并），发布时由 `dev` 合并至 `main`；合并到 `main` 后将自动触发 GitHub Actions：
   - 若 `package.json` 版本号递增，自动发布至 npmjs.com（`@jackyaiwu/admin-portal`）；
-  - 自动将 `main` 分支单向同步至 Gitee 镜像仓库的 `main` 分支。
+  - 自动将 `main` 分支及版本标签（Tags）单向同步至 Gitee 镜像仓库。
 - **开源协议**：本项目基于 [MIT License](LICENSE) 开源。
