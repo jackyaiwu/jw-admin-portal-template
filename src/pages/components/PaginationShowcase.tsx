@@ -9,7 +9,7 @@ export default function PaginationShowcase() {
   const [page, setPage] = useState(6);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="标准分页"
         code={`import { Pagination } from "@jackyaiwu/admin-portal";

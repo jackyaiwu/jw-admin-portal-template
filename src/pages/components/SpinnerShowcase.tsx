@@ -9,7 +9,7 @@ export default function SpinnerShowcase() {
   const [loading, setLoading] = useState(true);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="标准加载器"
         code={`import { Button, Spinner } from "@jackyaiwu/admin-portal";

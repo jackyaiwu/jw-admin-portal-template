@@ -53,6 +53,7 @@ export type {
   TableContainerProps,
   TableProps,
   TableSelection,
+  TableExpansion,
   TableHeaderProps,
   TableBodyProps,
   TableRowProps,

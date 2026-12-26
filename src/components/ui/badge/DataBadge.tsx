@@ -17,7 +17,8 @@ const DataBadge: React.FC<DataBadgeProps> = ({
     <button
       ref={ref}
       type="button"
-      className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-caption font-medium text-brand-ink ring-1 ring-inset ring-brand-border whitespace-nowrap transition-colors hover:bg-brand-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
+      aria-haspopup="dialog"
+      className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-0.5 text-caption font-medium tabular-nums text-brand-ink ring-1 ring-inset ring-brand-border whitespace-nowrap transition-colors hover:bg-brand-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/20"
       {...rest}
     >
       <span>{children}</span>

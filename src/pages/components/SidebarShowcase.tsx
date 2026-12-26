@@ -235,7 +235,7 @@ export default function SidebarShowcase(): React.ReactElement {
   }, [activePath]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="标准两级手风琴左侧菜单"
         code={`import { Sidebar, type SidebarNavItem } from "@jackyaiwu/admin-portal";

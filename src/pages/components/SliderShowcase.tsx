@@ -8,7 +8,7 @@ export default function SliderShowcase() {
   const thresholdError = threshold < 60;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="数值滑块"
         code={`import { useState } from "react";

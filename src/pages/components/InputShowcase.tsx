@@ -28,7 +28,7 @@ export default function InputShowcase() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="标准单行输入框"
         code={`import { Button, Input, Label } from "@jackyaiwu/admin-portal";

@@ -162,7 +162,7 @@ export default function ModalShowcase() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="标准表单弹窗（自适应撑宽与预设宽度档位）"
         description="默认 width=&quot;auto&quot; 保底 512px 并随内部表格或宽布局自动撑大（上限 1152px），TextArea 输入长文本保持稳定不抖动；同时提供 md / lg / xl 档位适配流式双列表单与宽表，顶部标题栏与底部操作栏固定不随内容滚动。"

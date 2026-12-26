@@ -9,7 +9,7 @@ export default function NotFoundShowcase() {
   const navigate = useNavigate();
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="内嵌预览与全屏跳转"
         code={`import { NotFound } from "@jackyaiwu/admin-portal";

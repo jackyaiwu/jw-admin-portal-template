@@ -37,7 +37,7 @@
    - 弹窗与抽屉雾化遮罩：`bg-overlay` / `backdrop:bg-overlay`（`rgba(29, 29, 31, 0.22)` 轻透遮罩）
 4. **品牌主色（7% 唯一焦点）与状态色（≤ 3% 固定柔底配方）**：
    - **单一主色焦点（数码亮天蓝 `#007AFF`）**：`R=0` 零紫零灰浊纯数码蓝；同一视图区域最多 **1 个**实心主按钮（`bg-brand text-white font-semibold hover:bg-brand-hover`，**实心主按钮与实心危险按钮白字必须固定搭配 `font-semibold` 600 半粗体**）；其余所有选中态、菜单激活、胶囊与 Info 提示统一固定为三件套：`bg-brand-soft border-brand-border text-brand-ink`（`#EBF5FF` / `#BFE0FF` / `#0062CC`，对比度 `5.41:1 ≥ 4.5:1`；输入框聚焦边固定 `focus:border-brand-focus` `#66B2FF`）。
-   - **三种状态反馈**：业务层优先直接调用 `<Badge>`、`<DataButton>`（均提供 `primary | neutral | success | warning | error` 五种固定语义色）、`<DataBadge>`（固定单一柔蓝交互胶囊模式）以及全局 `useToast()`（全站不设行内 Alert 横幅，统一用 Toast 反馈）；若自定义状态块，每种状态仅允许唯一固定三件套 `bg-{success|warning|danger}-soft` + `border-{success|warning|danger}-border` + `text-{success|warning|danger}-ink`。
+   - **三种状态反馈**：业务层优先直接调用 `<Badge>`、`<DataButton>`（均提供 `primary | neutral | success | warning | error` 五种固定语义色）、`<DataBadge>`（固定单一柔蓝交互胶囊模式，专用于多对多关联计数如 `N 个接口` / `N 个角色`，点击拉起 `<Modal>` + `<Transfer>` 双栏穿梭框弹窗）以及全局 `useToast()`（全站不设行内 Alert 横幅，统一用 Toast 反馈）；若自定义状态块，每种状态仅允许唯一固定三件套 `bg-{success|warning|danger}-soft` + `border-{success|warning|danger}-border` + `text-{success|warning|danger}-ink`。
    - **原生浅色锁定**：始终保持 `:root { color-scheme: light; accent-color: var(--color-brand); }`。
 
 ## 3. 企业级唯一固定字体与排版标准（Mandatory: Apple System Font Stack · 7 Fixed Type Tokens）
@@ -67,9 +67,9 @@
 
 本项目定位为**强约束（Opinionated）的企业级统一 UI 组件库**，追求极简一致而非无限多变体定制：
 
-1. **拒绝冗余尺寸、图标插槽与多余分支**：除非存在明确的跨场景结构差异（如常规按钮 `<Button>` 固定 `36px` 仅限 `primary | outline | danger` 三态无图标插槽，数据行操作用五色 `<DataButton>`，静态徽标 `<Badge>` 仅保留 `light | outline` 五色无尺寸/图标分支，交互胶囊 `<DataBadge>` 固定单一模式，分页 `<Pagination>` 仅保留精简翻页，`<Modal>` 专职固定三段式新建/编辑表单弹窗，消息通知与二次确认/倒计时确认统一由模态阻断背景的 `useToast()` `showToast / confirmToast` 承载且不设 `Alert` 或 `ConfirmModal`），**严禁为让组件“包罗万象”而堆砌多余的 `size`、`startIcon/endIcon` 或开关属性**，保持组件源码极简干净、全团队 UI 绝对统一。
+1. **拒绝冗余尺寸、图标插槽与多余分支**：除非存在明确的跨场景结构差异（如常规按钮 `<Button>` 固定 `36px` 仅限 `primary | outline | danger` 三态无图标插槽，数据行操作用五色 `<DataButton>`，静态徽标 `<Badge>` 仅保留 `light | outline` 五色无尺寸/图标分支，交互胶囊 `<DataBadge>` 固定单一模式用于点击拉起穿梭框关联弹窗，分页 `<Pagination>` 仅保留精简翻页，`<Modal>` 专职固定三段式新建/编辑表单与双栏穿梭框弹窗，消息通知与二次确认/倒计时确认统一由模态阻断背景的 `useToast()` `showToast / confirmToast` 承载且不设 `Alert` 或 `ConfirmModal`），**严禁为让组件“包罗万象”而堆砌多余的 `size`、`startIcon/endIcon` 或开关属性**，保持组件源码极简干净、全团队 UI 绝对统一。
 2. **封闭样式逃生口（不暴露 `className` / `style`）**：`src/components/` 下的所有标准组件统一通过 `Omit<..., "className" | "style">` 封闭外部样式覆盖（也不依赖 `clsx` / `tailwind-merge`），确保业务层无法篡改组件的颜色、圆角、字号与内边距；必要的排版诉求（如表格列对齐 `TableCell align="right"`、输入框密码显隐、父容器宽度伸缩）统一由组件固定语义属性或外层布局容器承载。
-3. **展示页高密度聚合呈现**：`*Showcase.tsx` 应保持极简克制，同一组件的常规变体与禁用状态优先聚合在同一张 `DemoCard` 中直观对比，不拆分零散卡片，不堆砌非必要的辅助元数据或说教说明。
+3. **展示页分卡与折叠手风琴 Props 契约**：`*Showcase.tsx` 中，同一组件形态的常规态与禁用态聚合在同一张 `DemoCard` 内直观对比；若同页包含多个不同子组件或功能形态（如 `Button` 与 `DataButton`、`Badge` 与 `DataBadge`、表格的普通/可勾选/可展开子表、`ChoiceInput` 的复选/单选/开关、`Select` 的单选/多选、`Toast` 的 `showToast` 与 `confirmToast`），**必须拆分为独立的 `DemoCard`**，并将各自对应的 `PropsTable` 紧贴放置在所属 `DemoCard` 正下方（`PropsTable` 默认折叠收起，且同页存在多个 `PropsTable` 时固定采用手风琴单开互斥展开）。
 
 ## 5. 企业级左侧导航菜单与页面壳层布局标准（Mandatory: Sidebar & Page Shell Standard）
 

@@ -21,7 +21,7 @@ export default function DateRangeShowcase() {
   const reviewError = getRangeError(reviewRange);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="起止日期"
         code={`import { useState } from "react";

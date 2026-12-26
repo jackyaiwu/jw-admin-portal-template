@@ -63,7 +63,7 @@ export const NAV_GROUPS: NavMenuGroup[] = [
         id: "badge",
         name: "Badge 徽标",
         path: "/components/badge",
-        description: "五色状态徽标 (Badge) 与固定交互胶囊 (DataBadge)",
+        description: "五色状态徽标 (Badge) 与关联计数交互胶囊 (DataBadge · 点击拉起穿梭框弹窗)",
       },
       {
         id: "spinner",

@@ -1,4 +1,11 @@
-import { createContext, useContext } from "react";
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useId,
+  useState,
+} from "react";
 import type React from "react";
 import { ChoiceInput } from "../../form/choice/ChoiceInput";
 
@@ -15,12 +22,22 @@ export interface TableSelection<Key extends React.Key = React.Key> {
   onChange: (value: Key[]) => void;
 }
 
+export interface TableExpansion<Key extends React.Key = React.Key> {
+  /** 非受控模式下初始默认展开的行键（固定手风琴单开） */
+  defaultExpandedKey?: Key | null;
+  /** 受控模式下当前展开的行键（固定手风琴单开） */
+  expandedKey?: Key | null;
+  /** 展开行切换回调（展开新行返回新行键，收起当前行返回 null） */
+  onChange?: (expandedKey: Key | null) => void;
+}
+
 export interface TableProps<Key extends React.Key = React.Key>
   extends Omit<
     React.TableHTMLAttributes<HTMLTableElement>,
     "className" | "style"
   > {
   selection?: TableSelection<Key>;
+  expansion?: TableExpansion<Key>;
   ref?: React.Ref<HTMLTableElement>;
 }
 
@@ -47,6 +64,10 @@ export interface TableRowProps
     "className" | "style"
   > {
   rowKey?: React.Key;
+  /** 一级跨列内嵌子表内容（物理锁定深度为 1，子表内部不再嵌套展开） */
+  expandedContent?: React.ReactNode;
+  /** 展开按钮无障碍读屏名称主体（例如主行名称，默认回退至 rowKey） */
+  expandLabel?: string;
   ref?: React.Ref<HTMLTableRowElement>;
 }
 
@@ -161,6 +182,80 @@ function SelectionCell({ selection, rowKey }: { selection: TableSelectionState; 
   );
 }
 
+const TableDepthContext = createContext<number>(0);
+
+interface TableExpansionState {
+  isHeader: boolean;
+  expandedKey: React.Key | null;
+  toggleRow: (key: React.Key) => void;
+}
+
+const TableExpansionContext = createContext<TableExpansionState | null>(null);
+
+function ExpandCell({
+  expansion,
+  canExpand,
+  isExpanded,
+  label,
+  panelId,
+  onToggle,
+}: {
+  expansion: TableExpansionState;
+  canExpand: boolean;
+  isExpanded: boolean;
+  label: string;
+  panelId: string;
+  onToggle: () => void;
+}) {
+  if (expansion.isHeader) {
+    return (
+      <th
+        scope="col"
+        className="w-px py-3.5 pl-4 pr-0 align-middle [&+th]:pl-2.5"
+      >
+        <span className="sr-only">展开明细</span>
+      </th>
+    );
+  }
+
+  return (
+    <td
+      className="w-px py-3.5 pl-4 pr-0 align-middle [&+td]:pl-2.5"
+      onClick={canExpand ? (event) => event.stopPropagation() : undefined}
+    >
+      {canExpand ? (
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls={isExpanded ? panelId : undefined}
+          aria-label={`${isExpanded ? "收起" : "展开"} ${label}`}
+          onClick={onToggle}
+          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand-ink ring-1 ring-inset ring-brand-border transition-colors hover:bg-brand-soft-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/30"
+        >
+          <svg
+            aria-hidden="true"
+            className={`h-3.5 w-3.5 shrink-0 transition-transform duration-150 motion-reduce:transition-none ${
+              isExpanded ? "rotate-90" : ""
+            }`}
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2.2}
+              d="M9 6l6 6-6 6"
+            />
+          </svg>
+        </button>
+      ) : (
+        <span aria-hidden="true" className="inline-block h-6 w-6 shrink-0" />
+      )}
+    </td>
+  );
+}
+
 export const TableContainer: React.FC<TableContainerProps> = ({
   children,
   ariaLabel,
@@ -168,11 +263,16 @@ export const TableContainer: React.FC<TableContainerProps> = ({
   ref,
   ...rest
 }) => {
+  const depth = useContext(TableDepthContext);
+  const isNested = depth >= 1;
+
   return (
     <div
       ref={ref}
       data-slot="table-container"
-      className="@container overflow-hidden rounded-xl border border-line bg-surface shadow-theme-xs"
+      className={`@container overflow-hidden border border-line bg-surface ${
+        isNested ? "rounded-lg" : "rounded-xl shadow-theme-xs"
+      }`}
       {...rest}
     >
       <div
@@ -193,18 +293,54 @@ export const TableContainer: React.FC<TableContainerProps> = ({
 export function Table<Key extends React.Key = React.Key>({
   children,
   selection,
+  expansion,
   ref,
   ...rest
 }: TableProps<Key>) {
+  const depth = useContext(TableDepthContext);
+  // 物理锁定展开深度上限为 1：内嵌子表不再启用展开上下文
+  const allowExpansion = depth === 0 && Boolean(expansion);
+
+  const [uncontrolledExpandedKey, setUncontrolledExpandedKey] =
+    useState<React.Key | null>(() => expansion?.defaultExpandedKey ?? null);
+
+  const activeExpandedKey =
+    allowExpansion && expansion
+      ? expansion.expandedKey !== undefined
+        ? expansion.expandedKey
+        : uncontrolledExpandedKey
+      : null;
+
+  const expansionState: TableExpansionState | null =
+    allowExpansion && expansion
+      ? {
+          isHeader: false,
+          expandedKey: activeExpandedKey,
+          toggleRow(key) {
+            const nextKey = (
+              activeExpandedKey === key ? null : key
+            ) as Key | null;
+            if (expansion.expandedKey === undefined) {
+              setUncontrolledExpandedKey(nextKey);
+            }
+            expansion.onChange?.(nextKey);
+          },
+        }
+      : null;
+
   return (
-    <TableSelectionContext.Provider value={selection ? createSelectionState(selection) : null}>
-      <table
-        ref={ref}
-        className="min-w-full border-separate border-spacing-0 text-left"
-        {...rest}
-      >
-        {children}
-      </table>
+    <TableSelectionContext.Provider
+      value={selection ? createSelectionState(selection) : null}
+    >
+      <TableExpansionContext.Provider value={expansionState}>
+        <table
+          ref={ref}
+          className="min-w-full border-separate border-spacing-0 text-left"
+          {...rest}
+        >
+          {children}
+        </table>
+      </TableExpansionContext.Provider>
     </TableSelectionContext.Provider>
   );
 }
@@ -216,6 +352,7 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
   ...rest
 }) => {
   const selection = useContext(TableSelectionContext);
+  const expansion = useContext(TableExpansionContext);
 
   return (
     <thead
@@ -223,8 +360,14 @@ export const TableHeader: React.FC<TableHeaderProps> = ({
       className={`bg-surface-muted [&_th]:border-b [&_th]:border-line${sticky ? " sticky top-0 z-10" : ""}`}
       {...rest}
     >
-      <TableSelectionContext.Provider value={selection && { ...selection, isHeader: true }}>
-        {children}
+      <TableSelectionContext.Provider
+        value={selection && { ...selection, isHeader: true }}
+      >
+        <TableExpansionContext.Provider
+          value={expansion && { ...expansion, isHeader: true }}
+        >
+          {children}
+        </TableExpansionContext.Provider>
       </TableSelectionContext.Provider>
     </thead>
   );
@@ -238,7 +381,7 @@ export const TableBody: React.FC<TableBodyProps> = ({
   return (
     <tbody
       ref={ref}
-      className="bg-surface [&>tr:not(:last-child)>td]:border-b [&>tr:not(:last-child)>th]:border-b [&>tr:not(:last-child)>td]:border-line-subtle [&>tr:not(:last-child)>th]:border-line-subtle"
+      className="bg-surface [&>tr:not(:last-child)>td]:border-b [&>tr:not(:last-child)>th]:border-b [&>tr:not(:last-child)>td]:border-line-subtle [&>tr:not(:last-child)>th]:border-line-subtle [&>tr[data-expanded-parent='true']>td]:border-line [&>tr[data-expanded-panel='true']:not(:last-child)>td]:border-line"
       {...rest}
     >
       {children}
@@ -250,21 +393,104 @@ export const TableRow: React.FC<TableRowProps> = ({
   children,
   onClick,
   rowKey,
+  expandedContent,
+  expandLabel,
   ref,
   ...rest
 }) => {
   const selection = useContext(TableSelectionContext);
+  const expansion = useContext(TableExpansionContext);
+  const panelId = useId();
+
+  const hasExpandedContent =
+    expandedContent !== undefined &&
+    expandedContent !== null &&
+    expandedContent !== false;
+  const canExpand =
+    Boolean(expansion && !expansion.isHeader) &&
+    rowKey !== undefined &&
+    hasExpandedContent;
+  const isExpanded = Boolean(
+    canExpand && expansion && expansion.expandedKey === rowKey,
+  );
+
+  const handleRowClick = (event: React.MouseEvent<HTMLTableRowElement>) => {
+    onClick?.(event);
+    if (event.defaultPrevented || !canExpand || rowKey === undefined) return;
+    const target = event.target as Element | null;
+    if (
+      target?.closest(
+        'button, a, input, select, textarea, label, summary, [role="button"]',
+      )
+    ) {
+      return;
+    }
+    expansion?.toggleRow(rowKey);
+  };
+
+  const isRowClickable = Boolean(onClick || canExpand);
+
+  const dataColSpan = isExpanded
+    ? Children.toArray(children).reduce<number>((sum, child) => {
+        if (
+          isValidElement<{ colSpan?: number }>(child) &&
+          typeof child.props.colSpan === "number"
+        ) {
+          return sum + child.props.colSpan;
+        }
+        return sum + 1;
+      }, 0)
+    : 1;
+  const totalColSpan =
+    Math.max(dataColSpan, 1) +
+    (selection ? 1 : 0) +
+    (expansion && !expansion.isHeader ? 1 : 0);
 
   return (
-    <tr
-      ref={ref}
-      onClick={onClick}
-      className={`group transition-colors hover:bg-canvas${onClick ? " cursor-pointer" : ""}`}
-      {...rest}
-    >
-      {selection && <SelectionCell selection={selection} rowKey={rowKey} />}
-      {children}
-    </tr>
+    <>
+      <tr
+        ref={ref}
+        data-expanded-parent={isExpanded ? "true" : undefined}
+        onClick={isRowClickable ? handleRowClick : undefined}
+        className={`group transition-colors hover:bg-canvas${isRowClickable ? " cursor-pointer" : ""}`}
+        {...rest}
+      >
+        {selection && <SelectionCell selection={selection} rowKey={rowKey} />}
+        {expansion && (
+          <ExpandCell
+            expansion={expansion}
+            canExpand={canExpand}
+            isExpanded={isExpanded}
+            label={expandLabel ?? (rowKey !== undefined ? `行 ${String(rowKey)}` : "当前行")}
+            panelId={panelId}
+            onToggle={() => {
+              if (rowKey !== undefined) {
+                expansion.toggleRow(rowKey);
+              }
+            }}
+          />
+        )}
+        {children}
+      </tr>
+      {isExpanded && (
+        <tr
+          id={panelId}
+          data-expanded-panel="true"
+          className="bg-canvas"
+        >
+          <td
+            colSpan={totalColSpan}
+            className={`py-3 pr-4 ${
+              selection ? "pl-4 sm:pl-20.5" : "pl-4 sm:pl-12.5"
+            }`}
+          >
+            <TableDepthContext.Provider value={1}>
+              {expandedContent}
+            </TableDepthContext.Provider>
+          </td>
+        </tr>
+      )}
+    </>
   );
 };
 
@@ -281,12 +507,14 @@ export const TableCell: React.FC<TableCellProps> = ({
   ref,
   ...rest
 }) => {
+  const depth = useContext(TableDepthContext);
   const CellTag = isHeader ? "th" : "td";
   const alignClass = ALIGN_CLASSES[align];
+  const padClass = depth >= 1 ? "px-4 py-2.5" : "px-5 py-3.5";
 
   const baseClass = isHeader
-    ? `px-5 py-3.5 ${alignClass} text-body-sm font-semibold text-ink-muted whitespace-nowrap`
-    : `px-5 py-3.5 ${alignClass} text-body-sm font-normal align-middle ${tone === "muted" ? "text-ink-muted" : "text-ink"}${tabular ? " tabular-nums" : ""}`;
+    ? `${padClass} ${alignClass} text-body-sm font-semibold text-ink-muted whitespace-nowrap`
+    : `${padClass} ${alignClass} text-body-sm font-normal align-middle ${tone === "muted" ? "text-ink-muted" : "text-ink"}${tabular ? " tabular-nums" : ""}`;
 
   const stickyClass = stickyStart
     ? isHeader

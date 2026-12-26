@@ -52,7 +52,7 @@ export default function TransferShowcase() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="双栏权限分配穿梭框"
         code={`import { Badge, DataButton, Transfer } from "@jackyaiwu/admin-portal";

@@ -128,9 +128,10 @@ export default function TabsShowcase() {
   });
 
   return (
-    <div className="space-y-5">
-      <DemoCard
-        title="标准页面卡片标签页 (Tabs & TabPanel)"
+    <div className="space-y-6">
+      <div className="space-y-2.5">
+        <DemoCard
+          title="标准页面卡片标签页 (Tabs & TabPanel)"
         description="自带一体化白底圆角卡片容器、1px 浅银灰细分割线与三边亮天蓝描边开口连通激活态；右侧操作区通过 actions 插槽按需放入搜索框与主按钮，新建/编辑表单由 Modal 模态阻断承载。"
         code={`import { useState } from "react";
 import {
@@ -387,10 +388,57 @@ const [inviteOpen, setInviteOpen] = useState(false);
             />
           </div>
         </Modal>
-      </DemoCard>
+        </DemoCard>
 
-      <DemoCard
-        title="纯标签顶栏与多标签溢出滚动"
+        <PropsTable
+          title="Tabs Props"
+          rows={[
+            {
+              name: "items",
+              type: "readonly { value: string; label: string }[]",
+              required: true,
+              description: "顶部标签项数组（遵循纯文本单一标准，仅包含 value 与 label）",
+            },
+            {
+              name: "value",
+              type: "string",
+              description: "受控模式下当前激活的标签值",
+            },
+            {
+              name: "defaultValue",
+              type: "string",
+              defaultValue: "items[0]?.value",
+              description: "非受控模式下初始激活的标签值",
+            },
+            {
+              name: "onValueChange",
+              type: "(value: string) => void",
+              description: "用户点击或通过键盘方向键切换标签时的回调",
+            },
+            {
+              name: "actions",
+              type: "ReactNode",
+              description: "顶栏右侧扩展操作区插槽（如按需放置搜索框与页面主按钮）",
+            },
+            {
+              name: "ariaLabel",
+              type: "string",
+              defaultValue: '"内容视图切换"',
+              description: "tablist 无障碍语义标签",
+            },
+            {
+              name: "children",
+              type: "ReactNode",
+              required: true,
+              description: "对应的多个 <TabPanel value=\"...\"> 内容面板",
+            },
+          ]}
+        />
+      </div>
+
+      <div className="space-y-2.5">
+        <DemoCard
+          title="纯标签顶栏与多标签溢出滚动"
         description="不传 actions 时保持紧凑单行顶栏；当标签超出容器宽度时保持单行不折行，支持边缘渐隐遮罩以及键盘左右方向键 / Home / End 焦点联动切换。"
         code={`<Tabs
   defaultValue="overview"
@@ -428,70 +476,26 @@ const [inviteOpen, setInviteOpen] = useState(false);
             </TabPanel>
           ))}
         </Tabs>
-      </DemoCard>
+        </DemoCard>
 
-      <PropsTable
-        title="Tabs Props"
-        rows={[
-          {
-            name: "items",
-            type: "readonly { value: string; label: string }[]",
-            required: true,
-            description: "顶部标签项数组（遵循纯文本单一标准，仅包含 value 与 label）",
-          },
-          {
-            name: "value",
-            type: "string",
-            description: "受控模式下当前激活的标签值",
-          },
-          {
-            name: "defaultValue",
-            type: "string",
-            defaultValue: "items[0]?.value",
-            description: "非受控模式下初始激活的标签值",
-          },
-          {
-            name: "onValueChange",
-            type: "(value: string) => void",
-            description: "用户点击或通过键盘方向键切换标签时的回调",
-          },
-          {
-            name: "actions",
-            type: "ReactNode",
-            description: "顶栏右侧扩展操作区插槽（如按需放置搜索框与页面主按钮）",
-          },
-          {
-            name: "ariaLabel",
-            type: "string",
-            defaultValue: '"内容视图切换"',
-            description: "tablist 无障碍语义标签",
-          },
-          {
-            name: "children",
-            type: "ReactNode",
-            required: true,
-            description: "对应的多个 <TabPanel value=\"...\"> 内容面板",
-          },
-        ]}
-      />
-
-      <PropsTable
-        title="TabPanel Props"
-        rows={[
-          {
-            name: "value",
-            type: "string",
-            required: true,
-            description: "与 items[].value 匹配的面板唯一标识；仅在激活时挂载渲染",
-          },
-          {
-            name: "children",
-            type: "ReactNode",
-            required: true,
-            description: "面板内容（直接嵌套 <TableContainer> 时自动消除内层重复外框）",
-          },
-        ]}
-      />
+        <PropsTable
+          title="TabPanel Props"
+          rows={[
+            {
+              name: "value",
+              type: "string",
+              required: true,
+              description: "与 items[].value 匹配的面板唯一标识；仅在激活时挂载渲染",
+            },
+            {
+              name: "children",
+              type: "ReactNode",
+              required: true,
+              description: "面板内容（直接嵌套 <TableContainer> 时自动消除内层重复外框）",
+            },
+          ]}
+        />
+      </div>
     </div>
   );
 }

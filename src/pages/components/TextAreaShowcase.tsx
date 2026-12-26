@@ -16,7 +16,7 @@ export default function TextAreaShowcase() {
   const isValid = trimmedLen >= 10;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-2.5">
       <DemoCard
         title="标准多行文本域"
         code={`import { Label, TextArea } from "@jackyaiwu/admin-portal";

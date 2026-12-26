@@ -94,12 +94,67 @@ export const PropsTable: React.FC<{
   title?: string;
   rows: PropRow[];
 }> = ({ title = "Props 参数说明", rows }) => {
+  const handleToggle = (event: React.SyntheticEvent<HTMLDetailsElement>) => {
+    const current = event.currentTarget;
+    if (current.open && !("name" in HTMLDetailsElement.prototype)) {
+      document
+        .querySelectorAll<HTMLDetailsElement>(
+          'details[data-props-accordion="true"]',
+        )
+        .forEach((el) => {
+          if (el !== current) {
+            el.open = false;
+          }
+        });
+    }
+  };
+
   return (
-    <section className="rounded-2xl border border-line bg-surface shadow-theme-xs overflow-hidden">
-      <div className="px-5 py-3.5 border-b border-line-subtle">
-        <h2 className="text-title-card font-semibold text-ink">{title}</h2>
-      </div>
-      <div className="overflow-x-auto">
+    <details
+      {...({
+        name: "showcase-page-props",
+      } as React.DetailsHTMLAttributes<HTMLDetailsElement>)}
+      data-props-accordion="true"
+      onToggle={handleToggle}
+      className="group rounded-2xl border border-line bg-surface shadow-theme-xs overflow-hidden"
+    >
+      <summary className="flex cursor-pointer list-none select-none items-center justify-between gap-3 px-5 py-3.5 transition-colors hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/30 [&::-webkit-details-marker]:hidden">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <span
+            aria-hidden="true"
+            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-brand-soft text-brand-ink ring-1 ring-inset ring-brand-border transition-colors group-hover:bg-brand-soft-hover"
+          >
+            <svg
+              className="h-3.5 w-3.5 shrink-0 transition-transform duration-150 motion-reduce:transition-none group-open:rotate-90"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2.2}
+                d="M9 6l6 6-6 6"
+              />
+            </svg>
+          </span>
+          <span className="truncate text-title-card font-semibold text-ink">
+            {title}
+          </span>
+          <span className="shrink-0 rounded-full bg-surface-muted px-2 py-0.5 text-caption font-medium text-ink-muted tabular-nums">
+            {rows.length} 项
+          </span>
+        </div>
+
+        <span className="shrink-0 text-caption font-medium text-brand-ink group-open:hidden">
+          查看参数
+        </span>
+        <span className="hidden shrink-0 text-caption font-medium text-brand-ink group-open:inline">
+          收起参数
+        </span>
+      </summary>
+
+      <div className="border-t border-line overflow-x-auto">
         <table className="min-w-full text-left border-collapse">
           <thead className="bg-surface-muted border-b border-line">
             <tr>
@@ -145,6 +200,6 @@ export const PropsTable: React.FC<{
           </tbody>
         </table>
       </div>
-    </section>
+    </details>
   );
 };
